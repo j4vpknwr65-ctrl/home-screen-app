@@ -1,5 +1,5 @@
-const CACHE = "home-screen-v1";
-const ASSETS = ["./", "./index.html", "./config.js", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "home-screen-v3";
+const ASSETS = ["./", "./index.html", "./config.js", "./manifest.webmanifest", "./icon.svg", "./assets-img-1.js", "./assets-img-2.js", "./assets-voice-1.js", "./assets-voice-2.js", "./assets-voice-3.js", "./assets-voice-4.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
