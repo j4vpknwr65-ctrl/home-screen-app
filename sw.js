@@ -1,4 +1,4 @@
-const CACHE = "home-screen-v4";
+const CACHE = "home-screen-v5";
 const ASSETS = ["./", "./index.html", "./config.js", "./manifest.webmanifest", "./icon.svg", "./assets-img-1.js", "./assets-img-2.js", "./assets-voice-1.js", "./assets-voice-2.js", "./assets-voice-3.js", "./assets-voice-4.js"];
 
 self.addEventListener("install", (e) => {

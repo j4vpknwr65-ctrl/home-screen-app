@@ -6,8 +6,9 @@ window.APP_CONFIG = {
   GOOGLE_CLIENT_ID: "",
 
   // Apple Music MusicKit用の開発者トークン（Apple Developer Program加入が必要）
+  // 通常はアプリ内の「設定」画面で貼り付けるだけでOKです。設定画面で保存した値が優先されます。
   // 未設定でも、曲名タップで自分のApple Musicアプリを開いてフル再生できます。
-  // ライブラリ取得にはこのトークンが必要ですが、現在の画面では未使用です。
+  // 設定してApple Musicにログインすると、ライブラリ表示と画面内フル再生ができます。
   APPLE_MUSIC_DEVELOPER_TOKEN: ""
 };
 window.CONFIG = window.APP_CONFIG;

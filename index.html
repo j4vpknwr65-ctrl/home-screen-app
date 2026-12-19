@@ -18,6 +18,7 @@
     <link rel="icon" type="image/svg+xml" href="icon.svg" />
     <script src="config.js"></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://js-cdn.music.apple.com/musickit/v3/musickit.js" async></script>
     <title>ホーム画面スペース</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -91,6 +92,75 @@
       body[data-wx="rain"] .bg, body[data-wx="thunder"] .bg { filter: brightness(0.74) saturate(0.8) hue-rotate(6deg); }
       body[data-wx="snow"] .bg { filter: brightness(1.12) saturate(0.62); }
       body[data-wx="fog"] .bg { filter: brightness(0.94) saturate(0.5) contrast(0.92); }
+
+      /* background phase follows local sunrise / sunset as well as weather */
+      body[data-wx][data-phase="dawn"] .bg { filter: brightness(0.98) saturate(1.18) hue-rotate(-14deg) sepia(0.18); }
+      body[data-wx][data-phase="morning"] .bg { filter: brightness(1.18) saturate(1.08) hue-rotate(-5deg); }
+      body[data-wx][data-phase="day"] .bg { filter: brightness(1.3) saturate(1.12) hue-rotate(-8deg); }
+      body[data-wx][data-phase="dusk"] .bg { filter: brightness(0.92) saturate(1.24) hue-rotate(-18deg) sepia(0.24); }
+      body[data-wx][data-phase="night"] .bg { filter: brightness(0.72) saturate(0.92) hue-rotate(8deg); }
+      body[data-wx="cloudy"][data-phase] .bg { filter: brightness(0.86) saturate(0.72); }
+      body[data-wx="rain"][data-phase] .bg, body[data-wx="thunder"][data-phase] .bg { filter: brightness(0.7) saturate(0.78) hue-rotate(6deg); }
+      body[data-wx="snow"][data-phase="night"] .bg { filter: brightness(0.86) saturate(0.58); }
+      body[data-wx="fog"][data-phase] .bg { filter: brightness(0.9) saturate(0.5) contrast(0.92); }
+      body[data-phase="dawn"] .shade {
+        background:
+          linear-gradient(180deg, rgba(255, 138, 92, 0.28), rgba(255, 95, 162, 0.08) 34%, rgba(5, 7, 28, 0) 58%),
+          linear-gradient(0deg, rgba(24, 10, 48, 0.52), rgba(5, 7, 28, 0) 38%),
+          radial-gradient(ellipse 80% 52% at 18% 72%, rgba(255, 170, 90, 0.34), rgba(0, 0, 0, 0) 62%);
+      }
+      body[data-phase="morning"] .shade {
+        background:
+          linear-gradient(180deg, rgba(120, 210, 255, 0.16), rgba(5, 7, 28, 0) 34%),
+          linear-gradient(0deg, rgba(5, 7, 28, 0.42), rgba(5, 7, 28, 0) 34%),
+          radial-gradient(ellipse 80% 54% at 76% 24%, rgba(255, 232, 150, 0.26), rgba(0, 0, 0, 0) 62%);
+      }
+      body[data-phase="day"] .shade {
+        background:
+          linear-gradient(180deg, rgba(90, 190, 255, 0.14), rgba(5, 7, 28, 0) 30%),
+          linear-gradient(0deg, rgba(5, 7, 28, 0.44), rgba(5, 7, 28, 0) 34%),
+          radial-gradient(ellipse 90% 60% at 50% 58%, rgba(255, 220, 130, 0.13), rgba(0, 0, 0, 0) 62%);
+      }
+      body[data-phase="dusk"] .shade {
+        background:
+          linear-gradient(180deg, rgba(255, 92, 120, 0.24), rgba(90, 45, 150, 0.12) 42%, rgba(5, 7, 28, 0) 66%),
+          linear-gradient(0deg, rgba(18, 8, 44, 0.58), rgba(5, 7, 28, 0) 42%),
+          radial-gradient(ellipse 82% 54% at 84% 70%, rgba(255, 126, 72, 0.38), rgba(0, 0, 0, 0) 64%);
+      }
+      body[data-phase="night"] .shade {
+        background:
+          linear-gradient(180deg, rgba(2, 4, 24, 0.68), rgba(5, 7, 28, 0.08) 42%),
+          linear-gradient(0deg, rgba(2, 4, 24, 0.62), rgba(5, 7, 28, 0) 40%),
+          radial-gradient(ellipse 90% 60% at 50% 62%, rgba(80, 110, 255, 0.14), rgba(0, 0, 0, 0) 62%);
+      }
+      body[data-phase="dawn"] .fx-stars, body[data-phase="dusk"] .fx-stars { opacity: 0.42; }
+      body[data-phase="night"] .fx-stars { opacity: 1; }
+      body[data-phase="dawn"] .fx-sun, body[data-phase="morning"] .fx-sun,
+      body[data-phase="day"] .fx-sun, body[data-phase="dusk"] .fx-sun { opacity: 1; }
+      body[data-phase="night"] .fx-sun { opacity: 0; }
+      body[data-wx="cloudy"][data-phase] .fx-sun { opacity: 0.28; }
+      body[data-wx="rain"][data-phase] .fx-sun, body[data-wx="thunder"][data-phase] .fx-sun,
+      body[data-wx="snow"][data-phase] .fx-sun, body[data-wx="fog"][data-phase] .fx-sun { opacity: 0.12; }
+      body[data-wx="cloudy"][data-phase] .fx-stars { opacity: 0.18; }
+      body[data-wx="rain"][data-phase] .fx-stars, body[data-wx="thunder"][data-phase] .fx-stars,
+      body[data-wx="snow"][data-phase] .fx-stars, body[data-wx="fog"][data-phase] .fx-stars { opacity: 0.08; }
+      body[data-phase="dawn"] .fx-sun {
+        background: radial-gradient(circle at 16% 72%, rgba(255, 190, 110, 0.9), rgba(255, 120, 120, 0.34) 24%, rgba(255, 120, 120, 0) 50%);
+      }
+      body[data-phase="morning"] .fx-sun {
+        background: radial-gradient(circle at 76% 22%, rgba(255, 238, 170, 0.88), rgba(255, 205, 110, 0.3) 24%, rgba(255, 205, 110, 0) 48%);
+      }
+      body[data-phase="dusk"] .fx-sun {
+        background: radial-gradient(circle at 86% 70%, rgba(255, 154, 82, 0.92), rgba(255, 84, 112, 0.36) 25%, rgba(255, 84, 112, 0) 52%);
+      }
+      .shade { transition: background 1.2s ease; }
+      .wx-phase {
+        display: inline-flex; align-items: center; gap: 7px;
+        margin: 0 0 8px; padding: 7px 12px; border-radius: 999px;
+        border: 1px solid var(--line); background: rgba(255, 255, 255, 0.07);
+        color: var(--ink); font-size: 13px; font-weight: 900;
+      }
+      .wx-phase span { color: var(--ink-dim); font-weight: 700; }
 
       .shade {
         position: absolute;
@@ -1041,6 +1111,38 @@
         background: var(--accent); border-color: var(--accent); color: #fff;
         box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 65%, transparent);
       }
+      .music-library {
+        margin-bottom: 16px; padding: 14px;
+        border: 1.5px solid color-mix(in srgb, #fa2d48 48%, var(--line));
+        border-radius: 20px;
+        background: color-mix(in srgb, #fa2d48 9%, rgba(255, 255, 255, 0.04));
+      }
+      .music-library-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      }
+      .music-library-title { font-size: 16px; font-weight: 900; }
+      .music-library-status { margin: 8px 0 0; color: var(--ink-dim); font-size: 13px; line-height: 1.65; }
+      .music-library-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+      .music-library-actions .pill-btn { padding: 9px 14px; font-size: 13px; }
+      .music-login-btn {
+        padding: 10px 16px; border: none; border-radius: 999px;
+        background: linear-gradient(140deg, #fa2d48, #fc3c44); color: #fff;
+        font-family: inherit; font-size: 14px; font-weight: 900;
+        box-shadow: 0 8px 22px rgba(250, 45, 72, 0.34);
+      }
+      .music-login-btn:active { transform: scale(0.97); }
+      .music-login-btn[hidden], .music-library-actions [hidden] { display: none; }
+      .library-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+      .library-tab {
+        padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.06); color: var(--ink);
+        font-family: inherit; font-size: 13px; font-weight: 900;
+      }
+      .library-tab[aria-pressed="true"] {
+        border-color: #fa2d48; background: rgba(250, 45, 72, 0.28);
+      }
+      .library-list { margin-top: 4px; }
+      .library-empty { margin: 12px 2px 2px; color: var(--ink-dim); font-size: 13px; line-height: 1.65; }
       .np-apple {
         display: flex; align-items: center; justify-content: center; gap: 8px;
         width: 100%; margin-top: 12px; padding: 13px 16px;
@@ -1334,7 +1436,13 @@
         position: absolute; inset: 0; z-index: -3;
         width: 100%; height: 100%;
         object-fit: cover; object-position: center 38%;
+        transition: filter 1.2s ease;
       }
+      body[data-phase="dawn"] .w-bg { filter: brightness(0.98) saturate(1.18) hue-rotate(-14deg) sepia(0.18); }
+      body[data-phase="morning"] .w-bg { filter: brightness(1.18) saturate(1.08) hue-rotate(-5deg); }
+      body[data-phase="day"] .w-bg { filter: brightness(1.3) saturate(1.12) hue-rotate(-8deg); }
+      body[data-phase="dusk"] .w-bg { filter: brightness(0.92) saturate(1.24) hue-rotate(-18deg) sepia(0.24); }
+      body[data-phase="night"] .w-bg { filter: brightness(0.72) saturate(0.92) hue-rotate(8deg); }
       .w-shade {
         position: absolute; inset: 0; z-index: -1;
         background:
@@ -1686,6 +1794,7 @@ input,select,textarea{font-size:16px !important}
       </div>
 
       <div class="pane" data-pane="weather">
+        <div class="wx-phase" id="wxPhase">空の時間帯を取得中…</div>
         <div class="weather-now">
           <div class="temp" id="wxTemp">--°</div>
           <div class="cond"><span id="wxCond">取得中…</span><br /><span id="wxSub">Open-Meteoから実天気を取得しています</span></div>
@@ -1704,10 +1813,29 @@ input,select,textarea{font-size:16px !important}
           </select>
           <button class="pill-btn" id="geoBtn" type="button">現在地で取得</button>
         </div>
-        <p class="pane-note" id="wxNote">背景の演出は、表示中の天気（晴れ・曇り・雨・雪・霧・昼夜）に連動します。天気データ：Open-Meteo</p>
+        <p class="pane-note" id="wxNote">背景の演出は、表示中の天気と、日の出・日の入りから判定した朝焼け・朝・昼・夕方・夜に連動します。天気データ：Open-Meteo</p>
       </div>
 
       <div class="pane" data-pane="music">
+        <section class="music-library" aria-label="Apple Musicライブラリ">
+          <div class="music-library-head">
+            <div class="music-library-title">自分のライブラリ</div>
+            <span class="np-badge" id="libraryBadge">未連携</span>
+          </div>
+          <p class="music-library-status" id="libraryStatus" role="status">MusicKitを設定すると、最近追加・プレイリスト・曲をここに表示して、この画面でフル再生できます。</p>
+          <div class="music-library-actions">
+            <button class="music-login-btn" id="musicKitLogin" type="button" hidden>Apple Musicにログイン</button>
+            <button class="pill-btn" id="libraryRefresh" type="button" hidden>ライブラリを更新</button>
+            <button class="pill-btn" id="musicKitSettings" type="button">MusicKitを設定</button>
+            <button class="pill-btn" id="musicKitLogout" type="button" hidden>ログアウト</button>
+          </div>
+          <div class="library-tabs" id="libraryTabs" aria-label="ライブラリの表示切替" hidden>
+            <button class="library-tab" type="button" data-library-tab="recent" aria-pressed="true">最近追加</button>
+            <button class="library-tab" type="button" data-library-tab="playlists" aria-pressed="false">プレイリスト</button>
+            <button class="library-tab" type="button" data-library-tab="songs" aria-pressed="false">曲</button>
+          </div>
+          <div class="library-list" id="libraryList"></div>
+        </section>
         <form class="music-search" id="musicSearchForm">
           <input id="musicQuery" type="search" placeholder="曲名・アーティストで検索" aria-label="Apple Musicの曲を検索" autocomplete="off" enterkeyhint="search" />
           <button class="pill-btn" type="submit">検索</button>
@@ -1720,7 +1848,7 @@ input,select,textarea{font-size:16px !important}
           <button class="music-chip" type="button" data-term="lofi" aria-pressed="false">lo-fi</button>
           <button class="music-chip" type="button" data-term="ピアノ クラシック" aria-pressed="false">ピアノ</button>
         </div>
-        <p class="music-status" id="musicStatus" role="status">曲名をタップすると、自分のApple Musicアプリでフル再生できます。右の「試聴」ボタンでは、この画面で30秒だけ聴けます。</p>
+        <p class="music-status" id="musicStatus" role="status">MusicKit連携中は曲名タップでこの画面でフル再生できます。未連携の場合はApple Musicアプリで開きます。右の「試聴」は補助機能です。</p>
         <div class="now-playing" id="nowPlaying" hidden>
           <div class="np-head">
             <img id="npArtwork" alt="" />
@@ -1728,7 +1856,7 @@ input,select,textarea{font-size:16px !important}
               <div class="np-title" id="npTitle"></div>
               <div class="np-artist" id="npArtist"></div>
             </div>
-            <span class="np-badge" id="npBadge" hidden>試聴再生中</span>
+            <span class="np-badge" id="npBadge" hidden>再生中</span>
           </div>
           <div class="np-progress">
             <span class="np-time" id="npElapsed">0:00</span>
@@ -1744,7 +1872,7 @@ input,select,textarea{font-size:16px !important}
         </div>
         <div class="track-list" id="trackList"></div>
 
-        <p class="pane-note">曲名をタップするとApple Musicアプリが開き、自分のアカウントでフル再生できます。右の「試聴」ボタンは補助機能で、この画面で約30秒再生します。曲データ：Apple（iTunes Search API）。</p>
+        <p class="pane-note">MusicKitでログイン済みの場合は、検索結果もライブラリもこの画面でフル再生し、再生バーで一時停止・次曲・前曲・シークができます。未連携の場合は曲名タップでApple Musicアプリを開きます。右の「試聴」は約30秒の補助再生です。曲データ：Apple（iTunes Search API / MusicKit）。</p>
         <audio id="musicAudio" preload="none"></audio>
       </div>
 
@@ -1804,7 +1932,7 @@ input,select,textarea{font-size:16px !important}
         </div></div>
         <div class="help-step"><span class="help-num">6</span><div class="main">
           <div class="title">名前とボタンのカスタム</div>
-          <div class="sub">右の「設定」ボタンから、<b>呼ぶ名前</b>を変更できます（初期設定は「灑音」、声では「しゃおん」と呼びます）。画面上部の電光掲示板には<b>NHKニュースの見出し</b>が流れます（タップで一時停止・再開、右端の↻で今すぐ更新）。右の「音楽」ボタンでは、<b>Apple Musicの曲を検索</b>できます。曲名をタップすると自分のApple Musicアプリでフル再生でき、右の「試聴」ボタンではこの画面で30秒聴けます。下のドックはXボタンと、名前・URL・アイコン（絵文字）を自由に変えられるカスタムボタン5つです（ドック右端の「編集」からも開けます）。</div>
+          <div class="sub">右の「設定」ボタンから、<b>呼ぶ名前</b>を変更できます（初期設定は「灑音」、声では「しゃおん」と呼びます）。画面上部の電光掲示板には<b>NHKニュースの見出し</b>が流れます（タップで一時停止・再開、右端の↻で今すぐ更新）。右の「音楽」ボタンでは、<b>Apple Musicの曲を検索</b>できます。MusicKitを設定してログインすると自分のライブラリを表示してこの画面でフル再生でき、未設定の場合は曲名タップでApple Musicアプリを開きます。右の「試聴」ボタンではこの画面で30秒聴けます。下のドックはXボタンと、名前・URL・アイコン（絵文字）を自由に変えられるカスタムボタン5つです（ドック右端の「編集」からも開けます）。</div>
         </div></div>
       </div>
 
@@ -1841,8 +1969,8 @@ input,select,textarea{font-size:16px !important}
 
         <h3 class="set-head">Google連携（予定・TODO）</h3>
         <div id="googleSettings"></div>
-        <h3 class="set-head">Apple Music</h3>
-        <p class="pane-note">音楽パネルで曲名をタップすると、自分のApple Musicアプリでフル再生できます。自分のライブラリ一覧をこの画面に表示するには、MusicKit用の開発者トークン（Apple Developer Programへの加入が必要）が必要です。現在はライブラリ取得には対応していません。</p>
+        <h3 class="set-head">Apple Music（MusicKit）</h3>
+        <div id="appleMusicSettings"></div>
         <h3 class="set-head">カスタムボタン（下のドック）</h3>
         <div id="customEditor"></div>
         <p class="pane-note">名前・URL・アイコンを変えると、下のドックのボタンにすぐ反映されます。アイコンは各ボタンの「アイコン」から絵文字を選ぶか、好きな絵文字を1つ入力できます（「頭文字」で元の表示に戻ります）。設定はこの端末のブラウザに保存されます。URLは「https://」を省略しても大丈夫です。</p>
@@ -2406,7 +2534,10 @@ input,select,textarea{font-size:16px !important}
         $("helpFromSettings").addEventListener("click", function () { openPanel("help"); });
         $("dockEdit").addEventListener("click", function () {
           openPanel("settings");
-          var head = panel.querySelectorAll(".set-head")[1];
+          var head = Array.prototype.filter.call(
+            panel.querySelectorAll('[data-pane="settings"] .set-head'),
+            function (h) { return h.textContent.indexOf("カスタムボタン") >= 0; }
+          )[0];
           if (head) setTimeout(function () { head.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
         });
 
@@ -2429,6 +2560,11 @@ input,select,textarea{font-size:16px !important}
         var musicStatus = $("musicStatus"), trackListEl = $("trackList");
         var musicQuery = $("musicQuery");
         var musicTracks = [], musicIndex = -1, musicLoaded = false, musicSearchSeq = 0;
+        var mkInstance = null, mkConfiguredToken = "", mkReadyPromise = null;
+        var mkAuthorized = false, mkMode = false, mkLibraryTab = "recent";
+        var mkLibraryItems = [], mkLibraryLoaded = false, mkQueueTracks = [];
+        var mkQueueIndex = -1, mkCurrentTrack = null, mkProgressTimer = null;
+        var mkEventsWired = false;
         var MUSIC_CATALOG = {"YOASOBI":[{"trackId":1490256995,"collectionId":1490256978,"trackName":"夜に駆ける","artistName":"YOASOBI","collectionName":"夜に駆ける - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fe/58/79/fe58795c-1628-230a-9ffe-300c04b6627c/194491717186.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4e/73/ae/4e73ae7f-96d6-5100-d3d3-3c50c28a1f19/mzaf_6031201848020469124.plus.aac.p.m4a","trackTimeMillis":261013},{"trackId":6817668876,"collectionId":6817668875,"trackName":"咲き誇れ","artistName":"YOASOBI","collectionName":"咲き誇れ - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7a/32/9e/7a329e90-a8e5-cc05-4a8f-142811b9b095/885288733761.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b1/71/f2/b171f271-d59b-59d1-9b82-1a41c311765d/mzaf_13682368395713803404.plus.aac.p.m4a","trackTimeMillis":246851},{"trackId":1528119630,"collectionId":1528119626,"trackName":"群青","artistName":"YOASOBI","collectionName":"群青 - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/ae/7e/4a/ae7e4a28-fd46-9617-1066-fcbd124303d6/195497105656.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/0d/94/080d94eb-4af2-1416-d4fe-4aaa2fb2919d/mzaf_17295798808182675603.plus.aac.p.m4a","trackTimeMillis":248444},{"trackId":1679278167,"collectionId":1679278166,"trackName":"アイドル","artistName":"YOASOBI","collectionName":"アイドル - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/3a/17/eb/3a17eb30-eacb-82eb-51df-d1321dbb55bc/197188492205.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/db/16/f0db16be-457e-f10f-98b6-f30b11de34e4/mzaf_5189430943078523093.plus.aac.p.m4a","trackTimeMillis":213234},{"trackId":1541851056,"collectionId":1541850602,"trackName":"ハルカ","artistName":"YOASOBI","collectionName":"ハルカ - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/6f/92/2d/6f922d2d-735d-59bd-00a0-d845371bb99c/195497666263.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/89/4a/e3/894ae300-0a58-33f4-cf49-ae44c9db6766/mzaf_2363171927683121874.plus.aac.p.m4a","trackTimeMillis":243613},{"trackId":1752838890,"collectionId":1752838718,"trackName":"UNDEAD","artistName":"YOASOBI","collectionName":"UNDEAD - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4f/b3/fb/4fb3fb99-7c8b-f028-8683-6128f3e20caf/198588375464.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/33/cb/1e/33cb1e97-5bfc-39cb-3152-78fa5a3442f1/mzaf_10845217300211652825.plus.aac.p.m4a","trackTimeMillis":182702},{"trackId":1494399118,"collectionId":1494399110,"trackName":"あの夢をなぞって","artistName":"YOASOBI","collectionName":"あの夢をなぞって - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e2/b2/7b/e2b27bda-dfcd-323d-da30-894f646f3ed1/194491839147.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/eb/ea/b0/ebeab0e0-775f-4497-854d-1a98aef0d0cd/mzaf_9035867845237005552.plus.aac.p.m4a","trackTimeMillis":242667},{"trackId":1645308331,"collectionId":1645308325,"trackName":"祝福","artistName":"YOASOBI","collectionName":"祝福 - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/5c/45/a9/5c45a9cf-678a-a945-3544-923382e5d1c4/197186993001.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0d/be/da/0dbeda3d-29d0-a2ae-ec11-161ceb896481/mzaf_7186255124424987338.plus.aac.p.m4a","trackTimeMillis":196235},{"trackId":1757557244,"collectionId":1757556947,"trackName":"舞台に立って","artistName":"YOASOBI","collectionName":"舞台に立って - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2e/ff/65/2eff654c-e200-4c1a-590d-2695c9bba6de/198588722404.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a4/13/27/a41327ec-33a7-bfe4-f1dc-6d5dbcdc9a84/mzaf_16588879624359994347.plus.aac.p.m4a","trackTimeMillis":207959},{"trackId":1544083979,"collectionId":1544083976,"trackName":"怪物","artistName":"YOASOBI","collectionName":"怪物 - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9e/ab/2c/9eab2c24-8289-1bd7-548d-e6b871fcf169/195497732630.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ed/35/8f/ed358f20-baf2-7b27-d1e5-eeb9fa4f4498/mzaf_2838285223197932486.plus.aac.p.m4a","trackTimeMillis":206000}],"Ado":[{"trackId":1704093812,"collectionId":1704093802,"trackName":"唱","artistName":"Ado","collectionName":"唱 - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/80/e8/82/80e8826c-f877-9a74-0e7b-a142108feda0/23UMGIM92958.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cb/3c/81/cb3c81aa-7e19-61a3-5aaa-fc521b81d27a/mzaf_11772413152923766264.plus.aac.p.m4a","trackTimeMillis":189773},{"trackId":1551508124,"collectionId":1551508118,"trackName":"ギラギラ","artistName":"Ado","collectionName":"ギラギラ - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2b/fc/69/2bfc69c8-1c1b-2b1c-6a52-2d5d610a9ce8/21UMGIM02074.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0f/11/d7/0f11d793-a669-d5eb-7afb-2fcf54ec5239/mzaf_10784059055061717466.plus.aac.p.m4a","trackTimeMillis":276213},{"trackId":1562772211,"collectionId":1562772199,"trackName":"踊","artistName":"Ado","collectionName":"踊 - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/44/a8/97/44a897a0-b0bf-c539-a699-e070ebf4726a/21UMGIM28348.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/54/2f/4b542f87-93f1-6aca-f7fe-8de81f5677a6/mzaf_12839391637581824166.plus.aac.p.m4a","trackTimeMillis":208271},{"trackId":1636446959,"collectionId":1636446787,"trackName":"私は最強","artistName":"Ado","collectionName":"ウタの歌 ONE PIECE FILM RED","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/42/a3/cc/42a3cc35-fdb7-2ae7-02f3-e5a90f32eb8e/22UMGIM74128.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7c/c6/af/7cc6af79-91a0-477c-e2fd-357d590d66b3/mzaf_4446807511761732671.plus.aac.p.m4a","trackTimeMillis":257080},{"trackId":1590781513,"collectionId":1590781509,"trackName":"阿修羅ちゃん","artistName":"Ado","collectionName":"阿修羅ちゃん - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/6d/38/ae/6d38ae1d-fe70-c64c-fca4-5d4043cf9270/21UM1IM28583.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5e/16/37/5e163730-b98b-f420-0b2b-58131abca65c/mzaf_16358391245027962058.plus.aac.p.m4a","trackTimeMillis":196285},{"trackId":1626392364,"collectionId":1626392363,"trackName":"新時代 (ウタ from ONE PIECE FILM RED)","artistName":"Ado","collectionName":"新時代 (ウタ from ONE PIECE FILM RED) - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/22/1c/ec/221cec90-5ec0-422a-3ddd-1aeeac06bb59/22UMGIM51053.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6b/f3/59/6bf35909-9a90-8642-b4fc-0932fcd4f862/mzaf_9878820709909147000.plus.aac.p.m4a","trackTimeMillis":228214},{"trackId":1535123742,"collectionId":1535123741,"trackName":"うっせぇわ","artistName":"Ado","collectionName":"うっせぇわ - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/cb/82/41/cb8241a3-5324-bbaa-8da2-33c5b29b1c7d/20UMGIM76771.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0c/8d/33/0c8d339b-db50-ce5a-8f20-bdbec6df3f6c/mzaf_10409401370931580642.plus.aac.p.m4a","trackTimeMillis":204920},{"trackId":1636446964,"collectionId":1636446787,"trackName":"逆光","artistName":"Ado","collectionName":"ウタの歌 ONE PIECE FILM RED","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/42/a3/cc/42a3cc35-fdb7-2ae7-02f3-e5a90f32eb8e/22UMGIM74128.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/81/23/0d/81230da3-c765-7294-010d-933bcf84f951/mzaf_9632608710399869009.plus.aac.p.m4a","trackTimeMillis":237667},{"trackId":6842235318,"collectionId":6842235308,"trackName":"La Gata Bajo La Lluvia","artistName":"Ado","collectionName":"Adoの歌ってみたアルバム その2","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/0f/58/710f58a9-5c2a-88f7-7ded-9bc47045d696/26UM1IM45525.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4b/e9/ab/4be9abfd-76f4-e9b7-997e-58da173bbc36/mzaf_10223583958743670572.plus.aac.p.m4a","trackTimeMillis":223505},{"trackId":1636446966,"collectionId":1636446787,"trackName":"ウタカタララバイ","artistName":"Ado","collectionName":"ウタの歌 ONE PIECE FILM RED","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/42/a3/cc/42a3cc35-fdb7-2ae7-02f3-e5a90f32eb8e/22UMGIM74128.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/b2/6c/9eb26c5f-8339-014b-7518-ae886026d6e2/mzaf_10515626977245235495.plus.aac.p.m4a","trackTimeMillis":173373}],"Mrs. GREEN APPLE":[{"trackId":6788211810,"collectionId":6788211807,"trackName":"Brand New","artistName":"Mrs. GREEN APPLE","collectionName":"Brand New - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/41/a0/b6/41a0b6b9-a720-25e5-fc69-7e9c3ca1296e/26UMGIM73217.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/86/b9/e2/86b9e295-d9f1-d53d-c4f5-5335ac7127b2/mzaf_13409156314119121134.plus.aac.p.m4a","trackTimeMillis":211667},{"trackId":1739088799,"collectionId":1739088465,"trackName":"ライラック","artistName":"Mrs. GREEN APPLE","collectionName":"ライラック - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4c/3b/b2/4c3bb247-3be8-0c57-aa9a-7f1775a7b7a8/24UMGIM32931.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/c4/5d/0ac45d4d-62ad-9609-4528-78c849392f49/mzaf_15781851599354670952.plus.aac.p.m4a","trackTimeMillis":288200},{"trackId":1648865575,"collectionId":1648865573,"trackName":"Soranji","artistName":"Mrs. GREEN APPLE","collectionName":"Soranji - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/e1/ec/d4/e1ecd4b4-4f2f-c49e-fa95-958c6b4cf7ab/22UM1IM16537.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3a/f6/00/3af60019-4319-4f3c-8183-983c9c4e55d9/mzaf_11855037906783799062.plus.aac.p.m4a","trackTimeMillis":344227},{"trackId":1867354081,"collectionId":1867354077,"trackName":"lulu.","artistName":"Mrs. GREEN APPLE","collectionName":"lulu. - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0c/57/00/0c570009-660c-0faa-c53b-8f06ce2b04ea/25UM2IM10507.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4d/9f/5f/4d9f5f06-3e20-9ce6-f3e0-fbe4e5fc40a1/mzaf_6745694631041190913.plus.aac.p.m4a","trackTimeMillis":270627},{"trackId":1790599512,"collectionId":1790599503,"trackName":"ダーリン","artistName":"Mrs. GREEN APPLE","collectionName":"ダーリン - EP","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7b/b9/27/7bb92776-1f4a-06c6-e36e-de889f2b8620/25UMGIM01757.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/37/fe/95/37fe9573-1812-02cc-ff88-57cd306b4b16/mzaf_7892150171698794351.plus.aac.p.m4a","trackTimeMillis":280667},{"trackId":1408505264,"collectionId":1408505088,"trackName":"青と夏","artistName":"Mrs. GREEN APPLE","collectionName":"青と夏 - EP","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/34/27/08/3427087f-2d39-4847-9b19-052dd3589014/18UMGIM36633.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f5/3b/d0/f53bd0e2-b10f-c1f6-41c4-743fa1d042de/mzaf_18355465102728204177.plus.aac.p.m4a","trackTimeMillis":270507},{"trackId":1408505419,"collectionId":1408505088,"trackName":"点描の唄 (feat. 井上苑子)","artistName":"Mrs. GREEN APPLE","collectionName":"青と夏 - EP","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/34/27/08/3427087f-2d39-4847-9b19-052dd3589014/18UMGIM36633.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/58/7d/05587d23-fe03-a997-307a-3586afb5fa74/mzaf_14088434516761855364.plus.aac.p.m4a","trackTimeMillis":307067},{"trackId":1681600508,"collectionId":1681600496,"trackName":"ケセラセラ","artistName":"Mrs. GREEN APPLE","collectionName":"ケセラセラ - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/25/22/db/2522db04-1404-086a-c8a2-253484030b36/23UMGIM37150.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/17/68/15/17681535-6c5b-481a-06e9-6bd4dbe5cc53/mzaf_15277657640010461244.plus.aac.p.m4a","trackTimeMillis":272965},{"trackId":1445145789,"collectionId":1445145788,"trackName":"僕のこと","artistName":"Mrs. GREEN APPLE","collectionName":"僕のこと - EP","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/37/30/a9/3730a9f0-50d3-e4e1-9f4d-620b30380414/18UMGIM80785.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a7/70/9f/a7709ffe-6e47-9829-5029-c69b64b99dfa/mzaf_18302416809280762383.plus.aac.p.m4a","trackTimeMillis":321760},{"trackId":6808172970,"collectionId":6808172946,"trackName":"共犯","artistName":"Mrs. GREEN APPLE","collectionName":"POPS","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d9/cc/da/d9ccdae5-6251-b671-dbf3-5b0508dc52ad/26UM1IM13923.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ce/9c/15/ce9c15ce-9a24-7e58-9eaf-78711e5a019f/mzaf_1707437200112881647.plus.aac.p.m4a","trackTimeMillis":231947}],"アニメソング":[{"trackId":1537920834,"collectionId":1537920833,"trackName":"おジャ魔女カーニバル!!","artistName":"MAHO堂","collectionName":"おジャ魔女どれみ Select Best","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6d/8e/12/6d8e1206-aa59-3c1f-ebb4-638ace2af8ce/Ojamajo_JK.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/5e/13/9a/5e139af5-058b-ae05-bde9-bb66aedbf26e/mzaf_5619058077651301058.plus.aac.p.m4a","trackTimeMillis":215707},{"trackId":551979972,"collectionId":551979970,"trackName":"心絵","artistName":"ロードオブメジャー","collectionName":"10th ANNIVERSARY BEST ★ Plus 2","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/fd/16/f9/fd16f949-7f43-1fad-0999-204a7b299bcd/CTCR-80053.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/53/41/1a/53411a1e-3885-b073-41d5-304cf0a7639f/mzaf_11692634629357801231.plus.aac.p.m4a","trackTimeMillis":261467},{"trackId":1821087731,"collectionId":1821087726,"trackName":"革命道中 - On The Way","artistName":"アイナ・ジ・エンド","collectionName":"革命道中 - On The Way - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0d/3a/cf/0d3acf31-2a58-aa41-f3f1-ea26926bbda6/ANTCD-A0000017039.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b2/16/74/b216741b-f849-0422-068d-0da28092e35b/mzaf_15399691944161663134.plus.aac.p.m4a","trackTimeMillis":197668},{"trackId":1728595882,"collectionId":1728595881,"trackName":"オレンジ","artistName":"SPYAIR","collectionName":"オレンジ","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/79/0a/01/790a0111-75d7-06e5-cf3b-c5238031cc7d/4547366669541.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e5/26/db/e526dbbb-f107-57fb-8783-9feea7eb7844/mzaf_13628143605540446538.plus.aac.p.m4a","trackTimeMillis":235206},{"trackId":1535535911,"collectionId":1535535910,"trackName":"unravel","artistName":"TK from 凛として時雨","collectionName":"unravel - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/fc/56/26/fc562659-e258-c30e-8dea-2381545a7806/jacket_AICL02706B00Z_550.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/d8/df/47d8df4c-f4ea-aa54-ca53-a7028c14e009/mzaf_10498383233375963447.plus.aac.p.m4a","trackTimeMillis":240667},{"trackId":1706781383,"collectionId":1706781380,"trackName":"最高到達点","artistName":"SEKAI NO OWARI","collectionName":"最高到達点 - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/6e/ea/e1/6eeae17e-a426-9584-b568-4b06a96513ac/23UM1IM06463.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/14/cb/3f/14cb3f1b-1e95-cf9f-65db-e469ca8e1d1b/mzaf_16258791066677833049.plus.aac.p.m4a","trackTimeMillis":227469},{"trackId":1678949889,"collectionId":1678949877,"trackName":"絆ノ奇跡","artistName":"MAN WITH A MISSION & milet","collectionName":"絆ノ奇跡 / コイコガレ - EP","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ea/50/a1/ea50a147-5c73-a762-0650-d2a285d6fabd/4547366615807.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/c3/c8/66c3c8a9-846c-e4b5-9a5d-c1d961f14644/mzaf_7312965873766517511.plus.aac.p.m4a","trackTimeMillis":223320},{"trackId":1542953977,"collectionId":1542953969,"trackName":"One Last Kiss","artistName":"宇多田ヒカル","collectionName":"One Last Kiss","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e2/2c/0d/e22c0db8-27f6-7dc3-2d49-3a6e95e827fb/4547366488920.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/f3/c4/51f3c441-2097-eeb6-ea8e-631971f51139/mzaf_10015068279994557495.plus.aac.p.m4a","trackTimeMillis":252027},{"trackId":1651183709,"collectionId":1651183497,"trackName":"カナタハルカ","artistName":"RADWIMPS","collectionName":"すずめの戸締まり","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/59/22/46/592246c1-90e9-ce5a-4afa-67f19248268a/22UM1IM15510.rgb.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bd/98/dc/bd98dc99-0d4b-c5ef-85c9-f211967e0d1f/mzaf_3900949024510475180.plus.aac.p.m4a","trackTimeMillis":355507},{"trackId":1538275660,"collectionId":1538275115,"trackName":"ピースサイン - Peace Sign","artistName":"米津玄師","collectionName":"BOOTLEG","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1b/7a/5e/1b7a5e77-b0c4-6e32-f3ee-c09c70f8378e/jacket_SRCL09571B00Z_550.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/55/c0/aa/55c0aaf3-d74d-9b62-4126-63d9c0345561/mzaf_6612008514607888435.plus.aac.p.m4a","trackTimeMillis":238525}],"lofi":[{"trackId":1500972633,"collectionId":1500972626,"trackName":"Lofi","artistName":"Domknowz","collectionName":"Its a Lofi - EP","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7b/1a/84/7b1a8426-387b-403f-c47d-d4fdadc1676d/artwork.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d8/d2/85/d8d285c5-6f92-2122-52af-a38f2d9252e7/mzaf_9761907045208874224.plus.aac.p.m4a","trackTimeMillis":122434},{"trackId":1585673247,"collectionId":1585673141,"trackName":"Lofi","artistName":"LoFi Hip Hop","collectionName":"Lofi Gaming Music","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/84/bd/46/84bd4655-aee2-656a-d82b-583727882fd2/276.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/78/f5/58/78f55860-9404-cd59-196f-0697ed6209e4/mzaf_18134092386343210540.plus.aac.p.m4a","trackTimeMillis":94745},{"trackId":1462991738,"collectionId":1462991733,"trackName":"Gum","artistName":"んoon","collectionName":"Body - EP","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/f6/22/7f/f6227ff7-88ba-064f-3d44-64a5659dac1c/4571207712189.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0b/bb/83/0bbb83aa-46aa-9590-d7a2-118283b45968/mzaf_6916095822220340546.plus.aac.p.m4a","trackTimeMillis":199493},{"trackId":1078914487,"collectionId":1078914477,"trackName":"reflection eternal","artistName":"Nujabes","collectionName":"Modal Soul","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/79/7e/a1/797ea11f-b90c-c4c5-f874-6a6ccd2c22a7/HPD5.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/16/c4/99/16c49984-3e57-9716-371b-240ed534beb2/mzaf_6788647659243770335.plus.aac.p.m4a","trackTimeMillis":257893},{"trackId":1078912630,"collectionId":1078912616,"trackName":"Color of Autumn","artistName":"Nujabes","collectionName":"Spiritual State","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/07/af/f6/07aff662-95fc-cd77-aacd-84b05535b822/HPD13jkt.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/df/fb/f7/dffbf770-4763-113c-274e-318dd34e4baa/mzaf_15747250565397284977.plus.aac.p.m4a","trackTimeMillis":103813},{"trackId":1473077067,"collectionId":1473076913,"trackName":"surface","artistName":"sagun","collectionName":"planes - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/35/37/49/3537494c-8224-3f98-e126-c84709ec9da3/5060450069571.png/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c7/6b/e5/c76be5b2-1c79-3db5-e3e5-95a6358cff36/mzaf_4608596140551063184.plus.aac.p.m4a","trackTimeMillis":137920},{"trackId":1605127278,"collectionId":1605126895,"trackName":"Flower Moon","artistName":"7SEEDS & GREEN ASSASSIN DOLLAR","collectionName":"FLIP & DRAW","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/28/f0/5e/28f05eff-7d80-4304-9cbf-f67039bac5cf/859757809523_cover.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/71/ae/8e/71ae8e83-4e5c-eee1-286f-6a50dc48096d/mzaf_12162662151988681001.plus.aac.p.m4a","trackTimeMillis":156650},{"trackId":1568974294,"collectionId":1568974286,"trackName":"Please Think Twice","artistName":"Sweet William","collectionName":"Beat Theme","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/29/09/da/2909da23-b7fc-f79f-dfbb-4031a7db41a5/859756942573_cover.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/18/83/e2/1883e223-efac-1310-7904-da82fcf91ef1/mzaf_13539521998027551819.plus.aac.p.m4a","trackTimeMillis":221071},{"trackId":1613752888,"collectionId":1613752882,"trackName":"Last Day Here","artistName":"santpoort & Louk","collectionName":"Cardboard Time Machine - EP","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/61/f2/41/61f24139-2671-bda7-79d4-3f54ca824517/4062548044966.png/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8f/f2/fe/8ff2fe8d-4039-0fe2-009f-1ab0e8363a59/mzaf_2309326246328972376.plus.aac.p.m4a","trackTimeMillis":142942},{"trackId":1818015056,"collectionId":1818015055,"trackName":"LOFI","artistName":"LEON","collectionName":"LOFI - Single","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/13/08/39/13083972-09f8-0f75-f8cd-9bee8f8df8d8/8809795710550_cover.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/b9/9e/57b99e6a-be3c-f50b-5996-0aab0853c819/mzaf_9732508646218896374.plus.aac.p.m4a","trackTimeMillis":171893}],"ピアノ クラシック":[{"trackId":1584800036,"collectionId":1584800033,"trackName":"ピアノクラシック","artistName":"夜の読書時間","collectionName":"読書家の為のBGM - じっくり集中するピアノ背景音楽, おうち時間","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f5/99/a4/f599a479-998a-53ec-6132-ed31679ec443/8052869096115.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/49/95/ca/4995caa0-b3cc-d4e8-0bc2-a1315d2d78ec/mzaf_10576609302183910349.plus.aac.p.m4a","trackTimeMillis":283003},{"trackId":1582157904,"collectionId":1582157896,"trackName":"ピアノクラシック","artistName":"オフィス環境","collectionName":"オフィスBGM - 仕事の効率を上げる, マスキング効果, リラクゼーション効果を高める","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/f3/91/0f/f3910f69-e3ef-4888-364d-4d66c4fc5b9f/8052869094630.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a2/a6/fd/a2a6fd09-9518-473d-c32f-1bd74b284a41/mzaf_14264272726559515676.plus.aac.p.m4a","trackTimeMillis":242325},{"trackId":1565787256,"collectionId":1565787253,"trackName":"ピアノクラシック","artistName":"ピアノの魔術師","collectionName":"リラックスピアノBGM - お家でゆったりするリラックスBGM, 作業用音楽器楽曲","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b2/c5/18/b2c5188f-e2a3-c370-e726-3e671d2186e3/8052869083740.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/a1/c0/92/a1c09257-43d7-5b81-90ff-f991ded65117/mzaf_2377068486763562245.plus.aac.p.m4a","trackTimeMillis":316000},{"trackId":1680133882,"collectionId":1680133878,"trackName":"ピアノクラシック","artistName":"幻想の音色","collectionName":"夜のクラシック音楽 - 寝る前の癒しモダンピアノ曲, 寝落ちBGM","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/72/ce/40/72ce4057-2aa4-7c45-e0f8-940e82716f4f/8052869166252.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/ff/ee/a5/ffeea577-3300-d731-0e41-a9e45201560e/mzaf_768902068410301381.plus.aac.p.m4a","trackTimeMillis":238000},{"trackId":1642291240,"collectionId":1642291236,"trackName":"ピアノクラシック","artistName":"オフィス環境","collectionName":"オフィスミュージック - 落ち着いて集中するピアノBGM, 仕事の効率を上げる音楽","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/f5/26/15/f52615b0-6bff-8600-c380-19b75d14e86a/8052869143239.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cc/2d/27/cc2d2754-335e-be0a-c1e9-7bd3b172ee73/mzaf_10794934045694302461.plus.aac.p.m4a","trackTimeMillis":218360},{"trackId":1518620594,"collectionId":1518620462,"trackName":"ピアノクラシック","artistName":"泣ける時間","collectionName":"悲しいピアノ - 泣きたい日の為の切なくて美しいピアノメロディー","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/51/ce/8d/51ce8db5-55ea-266c-6293-f6f0bd9af3dc/8052869000181.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/49/3f/8a/493f8a01-65e5-a057-de7e-c67ba02cd470/mzaf_18319391820305752816.plus.aac.p.m4a","trackTimeMillis":193376},{"trackId":1607540094,"collectionId":1607540084,"trackName":"ピアノクラシック","artistName":"前向きな心","collectionName":"リラックスできる美しいピアノ音楽 - 感傷的になる心のデトックス, 静かなピアノ曲","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/b0/1d/91/b01d9185-8c82-55bc-98be-b1d9c1435dfa/8052869108702.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/34/a9/52/34a952f5-1e95-ca40-5945-f1417072a768/mzaf_14203634097501919430.plus.aac.p.m4a","trackTimeMillis":254796},{"trackId":1570136209,"collectionId":1570136206,"trackName":"ピアノクラシック","artistName":"幸せのピアノ","collectionName":"感動的なピアノ音楽","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b2/16/71/b2167154-61af-320b-3b42-e3eac0adc254/8052869086963.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/da/56/d6/da56d6f9-4b09-3e83-5e58-f8adf1e09e6a/mzaf_15628407863034314697.plus.aac.p.m4a","trackTimeMillis":220891},{"trackId":1739604538,"collectionId":1739604535,"trackName":"ピアノクラシック","artistName":"夕暮れピアノ","collectionName":"静かな夜のクラシック音楽 - 心穏やかなリラックス, モダンピアノ","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/27/68/b927685c-e6a7-cddc-2db6-c5df0437e2ad/8052869307167.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b3/06/f1/b306f178-0988-c862-3c63-4f8968727b0d/mzaf_143679770692174098.plus.aac.p.m4a","trackTimeMillis":259999},{"trackId":1730950662,"collectionId":1730950655,"trackName":"ピアノクラシック","artistName":"不安緩和ドクター","collectionName":"受付ピアノ音楽 - 安心する癒し系ピアノ曲, 病院の待合室, ロビー背景音","artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ca/56/32/ca563278-e92a-750e-f41d-96313198eaee/8052869239710.jpg/100x100bb.jpg","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0e/81/aa/0e81aa24-cac8-8955-dc5f-499ad65a0da4/mzaf_10685697472203384074.plus.aac.p.m4a","trackTimeMillis":232120}]};
 
         function fmtTime(sec) {
@@ -2473,6 +2609,618 @@ input,select,textarea{font-size:16px !important}
           window.location.href = url;
         }
 
+
+        /* ================= MusicKit JS: library + full playback =================
+           The developer token is supplied by the user in Settings (or
+           config.js) and kept only in this browser. Without it, the
+           previous behaviour is preserved: tapping a search result opens
+           the user's Apple Music app and previews stay auxiliary. */
+        function escHtml(value) {
+          return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+        function configuredDeveloperToken() {
+          try {
+            var local = String(window.localStorage.getItem("appleMusicDeveloperToken") || "").trim();
+            if (local) return local;
+          } catch (e) {}
+          var fromConfig = (window.APP_CONFIG && window.APP_CONFIG.APPLE_MUSIC_DEVELOPER_TOKEN) ||
+            (window.CONFIG && window.CONFIG.APPLE_MUSIC_DEVELOPER_TOKEN) || "";
+          return String(fromConfig).trim();
+        }
+        function developerTokenSource() {
+          try {
+            if (window.localStorage.getItem("appleMusicDeveloperToken")) return "local";
+          } catch (e) {}
+          var fromConfig = (window.APP_CONFIG && window.APP_CONFIG.APPLE_MUSIC_DEVELOPER_TOKEN) ||
+            (window.CONFIG && window.CONFIG.APPLE_MUSIC_DEVELOPER_TOKEN) || "";
+          return String(fromConfig).trim() ? "config" : "";
+        }
+        function setLibraryStatus(text) {
+          var el = $("libraryStatus");
+          if (el) el.textContent = text;
+        }
+        function updateLibraryUI() {
+          var hasToken = !!configuredDeveloperToken();
+          var badge = $("libraryBadge");
+          if (badge) badge.textContent = mkAuthorized ? "連携中" : (hasToken ? "ログイン待ち" : "未連携");
+          if ($("musicKitLogin")) $("musicKitLogin").hidden = !hasToken || mkAuthorized;
+          if ($("libraryRefresh")) $("libraryRefresh").hidden = !mkAuthorized;
+          if ($("musicKitLogout")) $("musicKitLogout").hidden = !mkAuthorized;
+          if ($("musicKitSettings")) $("musicKitSettings").hidden = mkAuthorized;
+          if ($("libraryTabs")) $("libraryTabs").hidden = !mkAuthorized;
+          Array.prototype.forEach.call(document.querySelectorAll("[data-library-tab]"), function (tab) {
+            tab.setAttribute("aria-pressed",
+              tab.getAttribute("data-library-tab") === mkLibraryTab ? "true" : "false");
+          });
+          if (!hasToken) {
+            setLibraryStatus("MusicKit開発者トークンが未設定です。設定画面でトークンを貼ると、Apple Musicにログインして自分のライブラリをこの画面でフル再生できます。未設定の間は、曲名タップでApple Musicアプリを開きます。");
+          } else if (!mkAuthorized) {
+            setLibraryStatus("開発者トークンは設定済みです。「Apple Musicにログイン」を押して承認すると、最近追加・プレイリスト・曲を表示します。");
+          }
+        }
+        function renderAppleMusicSettings() {
+          var box = $("appleMusicSettings");
+          if (!box) return;
+          var source = developerTokenSource();
+          var origin = (location.protocol === "http:" || location.protocol === "https:")
+            ? location.origin : "https://j4vpknwr65-ctrl.github.io";
+          var status = mkAuthorized
+            ? "Apple Music連携中です。音楽パネルでライブラリ表示とフル再生ができます。"
+            : source === "config"
+              ? "config.jsの開発者トークンを使用します。「Apple Musicにログイン」で承認してください。"
+              : source === "local"
+                ? "開発者トークンはこの端末に保存済みです。「Apple Musicにログイン」で承認してください。"
+                : "未設定です。ライブラリ表示と画面内フル再生には、MusicKit開発者トークンが必要です。";
+          box.innerHTML =
+            '<p class="pane-note">MusicKit JSで、自分のライブラリ（最近追加・プレイリスト・曲）を表示してこの画面でフル再生できます。使うには <b>Apple Developer Programへの加入</b> と、署名済みの <b>MusicKit開発者トークン（JWT）</b> が必要です。トークンが無い間は、従来どおり曲名タップでApple Musicアプリを開きます。</p>' +
+            '<div class="talk-actions">' +
+            '<a class="g-link" href="https://developer.apple.com/programs/" target="_blank" rel="noopener noreferrer">Apple Developer Program</a>' +
+            '<a class="g-link" href="https://developer.apple.com/musickit/" target="_blank" rel="noopener noreferrer">MusicKit</a>' +
+            '<a class="g-link" href="https://developer.apple.com/documentation/applemusicapi/generating-developer-tokens" target="_blank" rel="noopener noreferrer">開発者トークンの作り方</a></div>' +
+            '<ol class="g-steps">' +
+            '<li>Apple Developer Programに加入する</li>' +
+            '<li>「Certificates, Identifiers &amp; Profiles」でMusicKit用のMedia ID（MusicKit Identifier）を作成する</li>' +
+            '<li>「Keys」でMedia Services / MusicKit用のキーを作成し、.p8秘密鍵をダウンロードする（再ダウンロード不可）</li>' +
+            '<li>Team ID、Key ID、.p8秘密鍵を使ってES256でJWTに署名する（有効期限は最大6か月。Web用にoriginクレームへ <b>' + escHtml(origin) + '</b> を入れるのがおすすめです）</li>' +
+            '<li>生成したJWT（.p8そのものではありません）を下の欄に貼り付けて保存し、「Apple Musicにログイン」で承認する</li></ol>' +
+            '<input class="g-input" id="mkTokenInput" type="password" placeholder="' +
+              (source === "local" ? "保存済み（変更する場合だけ新しいトークンを貼り付け）" : "MusicKit開発者トークン（JWT）を貼り付け") +
+              '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="MusicKit開発者トークン">' +
+            '<div class="talk-actions">' +
+            '<button class="g-btn" id="mkTokenSave" type="button">トークンを保存</button>' +
+            '<button class="music-login-btn" id="mkSettingsLogin" type="button"' + (source && !mkAuthorized ? "" : " hidden") + '>Apple Musicにログイン</button>' +
+            (source === "local" ? '<button class="pill-btn" id="mkTokenDelete" type="button">保存したトークンを削除</button>' : "") +
+            (mkAuthorized ? '<button class="pill-btn" id="mkSettingsLogout" type="button">ログアウト</button>' : "") +
+            '</div>' +
+            '<p class="pane-note" id="mkSettingsStatus">' + escHtml(status) + '</p>' +
+            '<p class="pane-note g-warn"><b>トークンは秘密です。</b>この端末のブラウザ（localStorage）にだけ保存され、リポジトリには入りません。期限が切れたら新しいJWTを貼り直してください。</p>';
+          $("mkTokenSave").onclick = saveDeveloperToken;
+          if ($("mkSettingsLogin")) $("mkSettingsLogin").onclick = function () { authorizeMusicKit(true); };
+          if ($("mkSettingsLogout")) $("mkSettingsLogout").onclick = logoutMusicKit;
+          if ($("mkTokenDelete")) $("mkTokenDelete").onclick = function () {
+            try { window.localStorage.removeItem("appleMusicDeveloperToken"); } catch (e) {}
+            if (mkInstance) {
+              setLibraryStatus("トークンを削除しました。反映のため再読み込みします。");
+              setTimeout(function () { location.reload(); }, 500);
+            } else {
+              mkAuthorized = false; mkLibraryItems = []; mkLibraryLoaded = false;
+              renderLibraryItems([]); renderAppleMusicSettings(); updateLibraryUI();
+            }
+          };
+        }
+        function saveDeveloperToken() {
+          var input = $("mkTokenInput");
+          var value = input ? input.value.trim() : "";
+          if (!value) {
+            alert("MusicKit開発者トークン（JWT）を貼り付けてください。");
+            return;
+          }
+          if (value.indexOf("BEGIN PRIVATE KEY") >= 0 || value.split(".").length !== 3) {
+            alert("貼り付けるのは .p8秘密鍵ではなく、署名済みのJWTトークンです。形式を確認してください。");
+            return;
+          }
+          var previous = configuredDeveloperToken();
+          try { window.localStorage.setItem("appleMusicDeveloperToken", value); } catch (e) {}
+          if (mkInstance && previous && previous !== value) {
+            setLibraryStatus("新しいトークンを保存しました。反映のため再読み込みします。");
+            setTimeout(function () { location.reload(); }, 500);
+            return;
+          }
+          renderAppleMusicSettings();
+          updateLibraryUI();
+          initMusicKit().then(function () {
+            setLibraryStatus("トークンを保存しました。「Apple Musicにログイン」を押して承認してください。");
+            renderAppleMusicSettings(); updateLibraryUI();
+          }).catch(function () {
+            setLibraryStatus("トークンを保存しましたが、MusicKitを初期化できませんでした。トークンの期限・署名・originを確認してください。");
+            renderAppleMusicSettings(); updateLibraryUI();
+          });
+        }
+        function waitForMusicKit() {
+          if (window.MusicKit) return Promise.resolve(window.MusicKit);
+          return new Promise(function (resolve, reject) {
+            var started = Date.now();
+            function check() {
+              if (window.MusicKit) { resolve(window.MusicKit); return; }
+              if (Date.now() - started > 15000) {
+                reject(new Error("MusicKit JSを読み込めませんでした"));
+                return;
+              }
+              setTimeout(check, 150);
+            }
+            document.addEventListener("musickitloaded", check, { once: true });
+            check();
+          });
+        }
+        function isMusicKitPlaying() {
+          if (!mkInstance) return false;
+          if (typeof mkInstance.isPlaying === "boolean") return mkInstance.isPlaying;
+          var state = mkInstance.playbackState;
+          var states = window.MusicKit && window.MusicKit.PlaybackStates;
+          if (states && state === states.PLAYING) return true;
+          return state === 2 || state === "playing";
+        }
+        function musicKitNowPlayingItem() {
+          if (!mkInstance) return null;
+          return mkInstance.nowPlayingItem ||
+            (mkInstance.player && mkInstance.player.nowPlayingItem) || null;
+        }
+        function wireMusicKitEvents() {
+          if (!mkInstance || mkEventsWired || !mkInstance.addEventListener) return;
+          mkEventsWired = true;
+          ["playbackStateDidChange", "nowPlayingItemDidChange", "mediaItemDidChange",
+           "playbackTimeDidChange", "authorizationStatusDidChange"].forEach(function (name) {
+            try {
+              mkInstance.addEventListener(name, function () {
+                mkAuthorized = !!mkInstance.isAuthorized;
+                if (mkMode) syncMusicKitNowPlaying();
+                refreshPlaybackUI();
+                updateLibraryUI();
+              });
+            } catch (e) { /* event names vary slightly by version */ }
+          });
+        }
+        function initMusicKit() {
+          var token = configuredDeveloperToken();
+          if (!token) {
+            updateLibraryUI();
+            return Promise.reject(new Error("developer token is not set"));
+          }
+          if (mkInstance && mkConfiguredToken === token) return Promise.resolve(mkInstance);
+          if (mkReadyPromise && mkConfiguredToken === token) return mkReadyPromise;
+          mkConfiguredToken = token;
+          mkReadyPromise = waitForMusicKit().then(function (MusicKit) {
+            return Promise.resolve(MusicKit.configure({
+              developerToken: token,
+              app: { name: "ホーム画面スペース", build: "1.0.0" },
+              storefrontId: "jp",
+              suppressErrorDialog: true
+            })).then(function () {
+              mkInstance = MusicKit.getInstance();
+              mkAuthorized = !!mkInstance.isAuthorized;
+              wireMusicKitEvents();
+              renderAppleMusicSettings();
+              updateLibraryUI();
+              if (mkAuthorized && !mkLibraryLoaded) loadLibrary(mkLibraryTab);
+              return mkInstance;
+            });
+          }).catch(function (error) {
+            mkReadyPromise = null;
+            throw error;
+          });
+          return mkReadyPromise;
+        }
+        function authorizeMusicKit(fromSettings) {
+          if (!configuredDeveloperToken()) {
+            if (!fromSettings) openPanel("settings");
+            setLibraryStatus("先に設定画面でMusicKit開発者トークンを貼り付けて保存してください。");
+            return Promise.resolve(false);
+          }
+          setLibraryStatus("Apple Musicの承認画面を開いています…");
+          return initMusicKit().then(function (music) {
+            if (music.isAuthorized) return true;
+            return music.authorize().then(function () { return true; });
+          }).then(function () {
+            mkAuthorized = !!(mkInstance && mkInstance.isAuthorized);
+            renderAppleMusicSettings();
+            updateLibraryUI();
+            if (mkAuthorized) {
+              setLibraryStatus("Apple Musicに連携しました。ライブラリを読み込んでいます…");
+              return loadLibrary(mkLibraryTab).then(function () { return true; });
+            }
+            setLibraryStatus("Apple Musicの承認が完了しませんでした。もう一度ログインを押してください。");
+            return false;
+          }).catch(function () {
+            mkAuthorized = false;
+            renderAppleMusicSettings();
+            updateLibraryUI();
+            setLibraryStatus("Apple Musicにログインできませんでした。開発者トークンの期限・署名・originと、Apple Musicの契約状況を確認してください。");
+            return false;
+          });
+        }
+        function logoutMusicKit() {
+          var done = function () {
+            mkAuthorized = false; mkLibraryLoaded = false; mkLibraryItems = [];
+            if (mkMode) pauseMusicKit();
+            renderLibraryItems([]);
+            renderAppleMusicSettings();
+            updateLibraryUI();
+            setLibraryStatus("Apple Musicからログアウトしました。再び使うときはログインしてください。");
+          };
+          if (mkInstance && mkInstance.unauthorize) {
+            Promise.resolve(mkInstance.unauthorize()).then(done).catch(done);
+          } else done();
+        }
+        function unwrapMusicKitData(result) {
+          if (!result) return [];
+          if (Array.isArray(result)) return result;
+          if (result.data && Array.isArray(result.data.data)) return result.data.data;
+          if (Array.isArray(result.data)) return result.data;
+          if (result.data && result.data.results) return result.data.results;
+          return [];
+        }
+        function mkApi(path, params, fallback) {
+          return initMusicKit().then(function (music) {
+            if (music.api && typeof music.api.music === "function") {
+              return music.api.music(path, params || {});
+            }
+            if (fallback) return fallback(music);
+            throw new Error("MusicKit API is unavailable");
+          }).then(unwrapMusicKitData);
+        }
+        function resourceArtwork(resource, size) {
+          var attrs = (resource && resource.attributes) || {};
+          var url = attrs.artwork && attrs.artwork.url ? attrs.artwork.url : "";
+          return url.replace("{w}", size).replace("{h}", size);
+        }
+        function resourceTypeLabel(type) {
+          return type === "library-playlists" || type === "playlists" ? "プレイリスト" :
+            type === "library-albums" || type === "albums" ? "アルバム" :
+            type === "library-songs" || type === "songs" ? "曲" : "ライブラリ";
+        }
+        function resourceToTrack(resource) {
+          var attrs = (resource && resource.attributes) || {};
+          var preview = attrs.previews && attrs.previews[0] ? attrs.previews[0].url : "";
+          return {
+            trackId: resource && resource.id,
+            mkId: resource && resource.id,
+            mkType: resource && resource.type,
+            resource: resource,
+            trackName: attrs.name || "(無題)",
+            artistName: attrs.artistName || "",
+            collectionName: attrs.albumName || "",
+            artworkUrl100: resourceArtwork(resource, 100),
+            previewUrl: preview || "",
+            trackTimeMillis: attrs.durationInMillis || 0,
+            trackViewUrl: attrs.url || ""
+          };
+        }
+        function renderLibraryItems(items) {
+          var list = $("libraryList");
+          if (!list) return;
+          mkLibraryItems = items || [];
+          list.innerHTML = "";
+          if (!mkAuthorized) return;
+          if (!mkLibraryItems.length) {
+            list.innerHTML = '<p class="library-empty">表示できる項目がありませんでした。</p>';
+            return;
+          }
+          mkLibraryItems.forEach(function (resource, i) {
+            var attrs = resource.attributes || {};
+            var isSong = /songs$/.test(resource.type || "");
+            var row = document.createElement("div");
+            row.className = "track";
+            row.setAttribute("aria-current",
+              mkCurrentTrack && mkCurrentTrack.mkId === resource.id ? "true" : "false");
+            var mainBtn = document.createElement("button");
+            mainBtn.type = "button";
+            mainBtn.className = "track-main";
+            mainBtn.setAttribute("aria-label",
+              (attrs.name || "項目") + (isSong ? "をフル再生" : "の曲を表示してフル再生"));
+            var img = document.createElement("img");
+            img.src = resourceArtwork(resource, 100);
+            img.alt = "";
+            img.loading = "lazy";
+            img.onerror = function () { img.style.visibility = "hidden"; };
+            var main = document.createElement("span");
+            main.className = "main";
+            var title = document.createElement("span");
+            title.className = "title";
+            title.textContent = attrs.name || "(無題)";
+            var sub = document.createElement("span");
+            sub.className = "sub";
+            sub.textContent = resourceTypeLabel(resource.type) +
+              (attrs.artistName ? " ・ " + attrs.artistName : "") +
+              (attrs.albumName ? " ・ " + attrs.albumName : "") +
+              (attrs.durationInMillis ? " ・ " + fmtTime(attrs.durationInMillis / 1000) : "") +
+              (isSong ? " ・ タップでフル再生" : " ・ タップで再生");
+            main.appendChild(title);
+            main.appendChild(sub);
+            mainBtn.appendChild(img);
+            mainBtn.appendChild(main);
+            mainBtn.addEventListener("click", function () { playLibraryItem(i, true); });
+            var sideBtn = document.createElement("button");
+            sideBtn.type = "button";
+            sideBtn.className = "track-preview";
+            if (isSong) {
+              var track = resourceToTrack(resource);
+              sideBtn.disabled = !track.previewUrl;
+              sideBtn.textContent = "▶ 試聴";
+              sideBtn.setAttribute("aria-label", track.trackName + "を30秒試聴");
+              sideBtn.addEventListener("click", function () {
+                musicTracks = [track];
+                musicIndex = -1;
+                renderTracks();
+                selectTrack(0, true);
+              });
+            } else {
+              sideBtn.textContent = "曲一覧";
+              sideBtn.setAttribute("aria-label", (attrs.name || "項目") + "の曲一覧を表示");
+              sideBtn.addEventListener("click", function () { playLibraryItem(i, false); });
+            }
+            row.appendChild(mainBtn);
+            row.appendChild(sideBtn);
+            list.appendChild(row);
+          });
+        }
+        function loadLibrary(tab) {
+          mkLibraryTab = tab || mkLibraryTab || "recent";
+          updateLibraryUI();
+          if (!mkAuthorized) return Promise.resolve(false);
+          var config = {
+            recent: {
+              label: "最近追加",
+              path: "/v1/me/library/recently-added",
+              params: { limit: 25 },
+              fallback: function (music) { return music.api.library.recentlyAdded({ limit: 25, offset: 0 }); }
+            },
+            playlists: {
+              label: "プレイリスト",
+              path: "/v1/me/library/playlists",
+              params: { limit: 50 },
+              fallback: function (music) { return music.api.library.playlists({ limit: 50, offset: 0 }); }
+            },
+            songs: {
+              label: "曲",
+              path: "/v1/me/library/songs",
+              params: { limit: 50 },
+              fallback: function (music) { return music.api.library.songs({ limit: 50, offset: 0 }); }
+            }
+          }[mkLibraryTab];
+          setLibraryStatus(config.label + "を読み込んでいます…");
+          return mkApi(config.path, config.params, config.fallback).then(function (items) {
+            mkLibraryLoaded = true;
+            renderLibraryItems(items);
+            setLibraryStatus(config.label + "を" + items.length + "件表示中。タップするとこの画面でフル再生できます。");
+            return true;
+          }).catch(function () {
+            mkLibraryLoaded = false;
+            renderLibraryItems([]);
+            setLibraryStatus(config.label + "を取得できませんでした。ログイン状態と開発者トークンを確認して、更新を押してください。");
+            return false;
+          });
+        }
+        function loadContainerTracks(resource, autoplay) {
+          var isPlaylist = /playlists$/.test(resource.type || "");
+          var kind = isPlaylist ? "playlists" : "albums";
+          var path = "/v1/me/library/" + kind + "/" + encodeURIComponent(resource.id) + "/tracks";
+          setLibraryStatus("「" + ((resource.attributes || {}).name || "項目") + "」の曲を読み込んでいます…");
+          return mkApi(path, { limit: 100 }, function (music) {
+            if (isPlaylist && music.api.library.playlist) {
+              return music.api.library.playlist(resource.id, { include: "tracks" })
+                .then(function (result) {
+                  var data = unwrapMusicKitData(result);
+                  var first = data[0] || result;
+                  return first && first.relationships && first.relationships.tracks
+                    ? first.relationships.tracks.data : [];
+                });
+            }
+            if (!isPlaylist && music.api.library.album) {
+              return music.api.library.album(resource.id, { include: "tracks" })
+                .then(function (result) {
+                  var data = unwrapMusicKitData(result);
+                  var first = data[0] || result;
+                  return first && first.relationships && first.relationships.tracks
+                    ? first.relationships.tracks.data : [];
+                });
+            }
+            throw new Error("container API unavailable");
+          }).then(function (items) {
+            var songs = (items || []).filter(function (item) { return /songs$/.test(item.type || ""); });
+            if (!songs.length) throw new Error("no tracks");
+            renderLibraryItems(songs);
+            setLibraryStatus("「" + ((resource.attributes || {}).name || "項目") + "」の曲を" + songs.length + "件表示中。");
+            if (autoplay) {
+              return playMusicKitTracks(songs.map(resourceToTrack), 0);
+            }
+            return true;
+          }).catch(function () {
+            if (!autoplay) {
+              setLibraryStatus("曲一覧を取得できませんでした。更新してもう一度試してください。");
+              return false;
+            }
+            var descriptor = isPlaylist ? { playlist: resource.id } : { album: resource.id };
+            return playMusicKitDescriptor(descriptor, resourceToTrack(resource));
+          });
+        }
+        function playLibraryItem(index, autoplay) {
+          var resource = mkLibraryItems[index];
+          if (!resource) return Promise.resolve(false);
+          if (/songs$/.test(resource.type || "")) {
+            var songs = mkLibraryItems.filter(function (item) { return /songs$/.test(item.type || ""); });
+            var songIndex = songs.indexOf(resource);
+            return playMusicKitTracks(songs.map(resourceToTrack), Math.max(0, songIndex));
+          }
+          return loadContainerTracks(resource, autoplay);
+        }
+        function updateNowPlaying(track, full) {
+          mkCurrentTrack = track || mkCurrentTrack;
+          if (!mkCurrentTrack) return;
+          $("nowPlaying").hidden = false;
+          $("npArtwork").src = artworkUrl(mkCurrentTrack, 200);
+          $("npTitle").textContent = mkCurrentTrack.trackName || "(無題)";
+          $("npArtist").textContent = (mkCurrentTrack.artistName || "") +
+            (mkCurrentTrack.collectionName ? " ・ " + mkCurrentTrack.collectionName : "");
+          var badge = $("npBadge");
+          badge.hidden = false;
+          badge.textContent = full ? "フル再生" : "試聴";
+          if (full && mkCurrentTrack.trackTimeMillis) {
+            $("npDuration").textContent = fmtTime(mkCurrentTrack.trackTimeMillis / 1000);
+            $("npSeek").max = mkCurrentTrack.trackTimeMillis / 1000;
+          }
+        }
+        function syncMusicKitNowPlaying() {
+          var item = musicKitNowPlayingItem();
+          if (!item) return;
+          var attrs = item.attributes || {};
+          var id = item.id || (item.container && item.container.id) || "";
+          var found = null;
+          mkQueueTracks.forEach(function (track) {
+            if (String(track.mkId || track.trackId) === String(id)) found = track;
+          });
+          if (found) {
+            mkQueueIndex = mkQueueTracks.indexOf(found);
+            updateNowPlaying(found, true);
+          } else if (attrs.name) {
+            updateNowPlaying({
+              trackId: id, mkId: id, trackName: attrs.name,
+              artistName: attrs.artistName || "", collectionName: attrs.albumName || "",
+              artworkUrl100: attrs.artwork && attrs.artwork.url
+                ? attrs.artwork.url.replace("{w}", 100).replace("{h}", 100) : "",
+              trackTimeMillis: attrs.durationInMillis || 0,
+              trackViewUrl: attrs.url || ""
+            }, true);
+          }
+          updateMusicKitProgress();
+        }
+        function updateMusicKitProgress() {
+          if (!mkMode || !mkInstance) return;
+          var current = Number(mkInstance.currentPlaybackTime ||
+            (mkInstance.player && mkInstance.player.currentPlaybackTime) || 0);
+          var duration = Number(mkInstance.currentPlaybackDuration ||
+            (mkInstance.player && mkInstance.player.currentPlaybackDuration) || 0);
+          if (!duration && mkCurrentTrack && mkCurrentTrack.trackTimeMillis) {
+            duration = mkCurrentTrack.trackTimeMillis / 1000;
+          }
+          $("npElapsed").textContent = fmtTime(current);
+          if (duration > 0) {
+            $("npDuration").textContent = fmtTime(duration);
+            $("npSeek").max = duration;
+          }
+          if (document.activeElement !== $("npSeek")) $("npSeek").value = current;
+        }
+        function startMusicKitProgress() {
+          if (mkProgressTimer) clearInterval(mkProgressTimer);
+          mkProgressTimer = setInterval(function () {
+            if (mkMode) updateMusicKitProgress();
+          }, 500);
+        }
+        function callMusicKit(method) {
+          if (!mkInstance) return Promise.reject(new Error("MusicKit is not ready"));
+          var target = typeof mkInstance[method] === "function" ? mkInstance :
+            (mkInstance.player && typeof mkInstance.player[method] === "function" ? mkInstance.player : null);
+          if (!target) return Promise.reject(new Error(method + " is unavailable"));
+          return Promise.resolve(target[method].apply(target, Array.prototype.slice.call(arguments, 1)));
+        }
+        function pauseMusicKit() {
+          return callMusicKit("pause").catch(function () {});
+        }
+        function playMusicKitDescriptor(descriptor, track) {
+          return authorizeMusicKit(false).then(function (ok) {
+            if (!ok) throw new Error("not authorized");
+            stopVoice();
+            if (!musicAudio.paused) musicAudio.pause();
+            mkMode = true;
+            if (track) updateNowPlaying(track, true);
+            return mkInstance.setQueue(descriptor);
+          }).then(function () {
+            return callMusicKit("play");
+          }).then(function () {
+            startMusicKitProgress();
+            syncMusicKitNowPlaying();
+            refreshPlaybackUI();
+            setMusicStatus("Apple Musicをこの画面でフル再生中。再生バーで一時停止・次曲・前曲ができます。");
+            return true;
+          }).catch(function () {
+            mkMode = false;
+            refreshPlaybackUI();
+            setMusicStatus("フル再生を開始できませんでした。Apple Musicの契約・ログイン状態・開発者トークンを確認してください。");
+            return false;
+          });
+        }
+        function playMusicKitTracks(tracks, index) {
+          tracks = (tracks || []).filter(function (track) { return track && (track.mkId || track.trackId); });
+          if (!tracks.length) return Promise.resolve(false);
+          index = Math.max(0, Math.min(index || 0, tracks.length - 1));
+          mkQueueTracks = tracks;
+          mkQueueIndex = index;
+          var ids = tracks.map(function (track) { return String(track.mkId || track.trackId); });
+          var resources = tracks.map(function (track) {
+            return track.resource || {
+              id: String(track.mkId || track.trackId),
+              type: track.mkType || "songs",
+              attributes: {
+                name: track.trackName, artistName: track.artistName,
+                albumName: track.collectionName, durationInMillis: track.trackTimeMillis
+              }
+            };
+          });
+          var attempts = tracks[0].resource
+            ? [{ items: resources, startPosition: index }, { songs: ids, startPosition: index }, { song: ids[index] }]
+            : [{ songs: ids, startPosition: index }, { items: resources, startPosition: index }, { song: ids[index] }];
+          function tryAttempt(i) {
+            if (i >= attempts.length) return Promise.resolve(false);
+            return playMusicKitDescriptor(attempts[i], tracks[index]).then(function (ok) {
+              return ok || tryAttempt(i + 1);
+            });
+          }
+          return authorizeMusicKit(false).then(function (ok) {
+            return ok ? tryAttempt(0) : false;
+          });
+        }
+        function handleSearchTrackClick(index) {
+          var track = musicTracks[index];
+          if (!track) return;
+          if (!configuredDeveloperToken()) {
+            openAppleMusic(index);
+            return;
+          }
+          selectTrack(index, false);
+          playMusicKitTracks(musicTracks, index).then(function (ok) {
+            if (!ok) openAppleMusic(index);
+          });
+        }
+        function refreshPlaybackUI() {
+          var playing = mkMode ? isMusicKitPlaying() : !musicAudio.paused;
+          var badge = $("npBadge");
+          if (badge && mkCurrentTrack) {
+            badge.hidden = false;
+            badge.textContent = mkMode ? (playing ? "フル再生中" : "フル再生") :
+              (playing ? "試聴再生中" : "試聴");
+          }
+          var npPlay = $("npPlay");
+          if (npPlay) {
+            npPlay.textContent = playing ? "❚❚" : "▶";
+            npPlay.setAttribute("aria-label", playing ? "一時停止" : "再生");
+          }
+          Array.prototype.forEach.call(trackListEl.children, function (row, i) {
+            row.setAttribute("aria-current", i === musicIndex ? "true" : "false");
+            var previewBtn = row.querySelector(".track-preview");
+            if (previewBtn) {
+              previewBtn.textContent =
+                (!mkMode && i === musicIndex && !musicAudio.paused) ? "❚❚ 試聴中" : "▶ 試聴";
+            }
+          });
+          Array.prototype.forEach.call($("libraryList").children, function (row, i) {
+            var resource = mkLibraryItems[i];
+            row.setAttribute("aria-current",
+              resource && mkCurrentTrack && String(resource.id) === String(mkCurrentTrack.mkId)
+                ? "true" : "false");
+          });
+        }
+
         function renderTracks() {
           trackListEl.innerHTML = "";
           musicTracks.forEach(function (track, i) {
@@ -2484,7 +3232,8 @@ input,select,textarea{font-size:16px !important}
             mainBtn.type = "button";
             mainBtn.className = "track-main";
             mainBtn.setAttribute("aria-label",
-              track.trackName + "（" + track.artistName + "）をApple Musicアプリでフル再生");
+              track.trackName + "（" + track.artistName + "）を" +
+              (configuredDeveloperToken() ? "この画面でフル再生" : "Apple Musicアプリでフル再生"));
             var img = document.createElement("img");
             img.src = artworkUrl(track, 100);
             img.alt = "";
@@ -2499,12 +3248,12 @@ input,select,textarea{font-size:16px !important}
             sub.className = "sub";
             sub.textContent = track.artistName +
               (track.trackTimeMillis ? " ・ " + fmtTime(track.trackTimeMillis / 1000) : "") +
-              " ・ Apple Musicで開く";
+              (configuredDeveloperToken() ? " ・ タップでフル再生" : " ・ Apple Musicで開く");
             main.appendChild(title);
             main.appendChild(sub);
             mainBtn.appendChild(img);
             mainBtn.appendChild(main);
-            mainBtn.addEventListener("click", function () { openAppleMusic(i); });
+            mainBtn.addEventListener("click", function () { handleSearchTrackClick(i); });
 
             var previewBtn = document.createElement("button");
             previewBtn.type = "button";
@@ -2523,31 +3272,24 @@ input,select,textarea{font-size:16px !important}
             trackListEl.appendChild(row);
           });
         }
-        function refreshTrackIcons() {
-          Array.prototype.forEach.call(trackListEl.children, function (row, i) {
-            row.setAttribute("aria-current", i === musicIndex ? "true" : "false");
-            var previewBtn = row.querySelector(".track-preview");
-            if (previewBtn) {
-              previewBtn.textContent =
-                (i === musicIndex && !musicAudio.paused) ? "❚❚ 試聴中" : "▶ 試聴";
-            }
-          });
-          $("npBadge").hidden = musicAudio.paused;
-          var npPlay = $("npPlay");
-          npPlay.textContent = musicAudio.paused ? "▶" : "❚❚";
-          npPlay.setAttribute("aria-label", musicAudio.paused ? "再生" : "一時停止");
-        }
+        function refreshTrackIcons() { refreshPlaybackUI(); }
         function selectTrack(i, autoplay) {
           if (i < 0 || i >= musicTracks.length) return;
           musicIndex = i;
           var track = musicTracks[i];
+          mkMode = false;
+          if (mkInstance && isMusicKitPlaying()) pauseMusicKit();
           stopVoice();
           $("nowPlaying").hidden = false;
           $("npArtwork").src = artworkUrl(track, 200);
           $("npTitle").textContent = track.trackName;
           $("npArtist").textContent = track.artistName +
             (track.collectionName ? " ・ " + track.collectionName : "");
+          mkCurrentTrack = track;
+          $("npBadge").hidden = false;
+          $("npBadge").textContent = autoplay ? "試聴再生中" : "試聴";
           $("npSeek").value = 0;
+          $("npSeek").max = 30;
           $("npElapsed").textContent = "0:00";
           $("npDuration").textContent = "0:30";
           if (track.previewUrl) musicAudio.src = track.previewUrl;
@@ -2563,8 +3305,8 @@ input,select,textarea{font-size:16px !important}
             } catch (e) { /* media session is optional */ }
           }
           setMusicStatus(autoplay
-            ? "「" + track.trackName + "」を試聴再生中。フル再生は「Apple Musicで開く」からどうぞ。"
-            : "「" + track.trackName + "」を選んだよ。フル再生は「Apple Musicで開く」からどうぞ。");
+            ? "「" + track.trackName + "」を試聴再生中。フル再生は曲名タップ" + (configuredDeveloperToken() ? "、または「Apple Musicで開く」からどうぞ。" : "でApple Musicアプリを開いてね。")
+            : "「" + track.trackName + "」を選んだよ。フル再生は曲名タップ" + (configuredDeveloperToken() ? "からどうぞ。" : "でApple Musicアプリを開いてね。"));
           if (autoplay) $("nowPlaying").scrollIntoView({ behavior: "smooth", block: "start" });
           if (autoplay) {
             var p = musicAudio.play();
@@ -2576,6 +3318,21 @@ input,select,textarea{font-size:16px !important}
           refreshTrackIcons();
         }
         function toggleMusic() {
+          if (mkMode && mkInstance) {
+            if (isMusicKitPlaying()) pauseMusicKit().then(refreshPlaybackUI);
+            else {
+              stopVoice();
+              if (!musicAudio.paused) musicAudio.pause();
+              callMusicKit("play").then(function () {
+                startMusicKitProgress(); refreshPlaybackUI();
+              }).catch(function () {
+                setMusicStatus("フル再生を再開できませんでした。ログイン状態を確認してください。");
+                refreshPlaybackUI();
+              });
+            }
+            setTimeout(refreshPlaybackUI, 250);
+            return;
+          }
           if (musicIndex < 0) {
             if (musicTracks.length) selectTrack(0, true);
             return;
@@ -2590,6 +3347,19 @@ input,select,textarea{font-size:16px !important}
           refreshTrackIcons();
         }
         function stepTrack(delta) {
+          if (mkMode && mkInstance) {
+            var method = delta > 0 ? "skipToNextItem" : "skipToPreviousItem";
+            callMusicKit(method).then(function () {
+              setTimeout(function () { syncMusicKitNowPlaying(); refreshPlaybackUI(); }, 350);
+            }).catch(function () {
+              if (!mkQueueTracks.length) return;
+              var nextIndex = mkQueueIndex + delta;
+              if (nextIndex < 0) nextIndex = mkQueueTracks.length - 1;
+              if (nextIndex >= mkQueueTracks.length) nextIndex = 0;
+              playMusicKitTracks(mkQueueTracks, nextIndex);
+            });
+            return;
+          }
           if (!musicTracks.length) return;
           var next = musicIndex + delta;
           if (next < 0) next = musicTracks.length - 1;
@@ -2598,14 +3368,25 @@ input,select,textarea{font-size:16px !important}
         }
         $("npPlay").addEventListener("click", toggleMusic);
         $("npApple").addEventListener("click", function () {
+          if (mkMode && mkCurrentTrack) {
+            var url = appleMusicUrl(mkCurrentTrack);
+            if (url) { window.location.href = url; return; }
+          }
           if (musicIndex >= 0) openAppleMusic(musicIndex);
           else if (musicTracks.length) openAppleMusic(0);
         });
         $("npPrev").addEventListener("click", function () { stepTrack(-1); });
         $("npNext").addEventListener("click", function () { stepTrack(1); });
         $("npSeek").addEventListener("input", function () {
-          if (isFinite(musicAudio.duration) && musicAudio.duration > 0) {
-            musicAudio.currentTime = parseFloat(this.value);
+          var value = parseFloat(this.value);
+          if (mkMode && mkInstance) {
+            if (typeof mkInstance.seekToTime === "function") mkInstance.seekToTime(value);
+            else if (mkInstance.player && typeof mkInstance.player.seekToTime === "function") {
+              mkInstance.player.seekToTime(value);
+            }
+            $("npElapsed").textContent = fmtTime(value);
+          } else if (isFinite(musicAudio.duration) && musicAudio.duration > 0) {
+            musicAudio.currentTime = value;
           }
         });
         musicAudio.addEventListener("loadedmetadata", function () {
@@ -2639,9 +3420,19 @@ input,select,textarea{font-size:16px !important}
         /* duck the music while the character speaks, then bring it back */
         voiceAudio.addEventListener("playing", function () {
           if (!musicAudio.paused) musicAudio.volume = 0.18;
+          if (mkInstance && isMusicKitPlaying()) {
+            try { mkInstance.volume = 0.18; } catch (e) {}
+            try { if (mkInstance.player) mkInstance.player.volume = 0.18; } catch (e) {}
+          }
         });
         ["ended", "error", "pause"].forEach(function (ev) {
-          voiceAudio.addEventListener(ev, function () { musicAudio.volume = 1; });
+          voiceAudio.addEventListener(ev, function () {
+            musicAudio.volume = 1;
+            if (mkInstance) {
+              try { mkInstance.volume = 1; } catch (e) {}
+              try { if (mkInstance.player) mkInstance.player.volume = 1; } catch (e) {}
+            }
+          });
         });
 
         /* baked-in catalog lookup: exact chip term first, then any
@@ -2700,24 +3491,33 @@ input,select,textarea{font-size:16px !important}
               musicTracks = results;
               musicIndex = -1;
               renderTracks();
-              setMusicStatus("「" + term + "」の曲が" + results.length + "件。曲名をタップするとApple Musicアプリでフル再生、右のボタンで試聴できるよ。");
+              setMusicStatus("「" + term + "」の曲が" + results.length + "件。曲名をタップすると" + (configuredDeveloperToken() ? "この画面でフル再生" : "Apple Musicアプリでフル再生") + "、右のボタンで試聴できるよ。");
             })
             .catch(function () {
               if (seq !== musicSearchSeq) return;
               if (initial && musicIndex >= 0) return;
               var exact = catalogTracks(term);
               if (exact) {
-                showCatalog(term, "「" + term + "」の曲を表示中。曲名をタップするとApple Musicアプリでフル再生、右のボタンで試聴できるよ。");
-              } else if (!showCatalog(term, "「" + term + "」は今探せなかったから、おすすめの曲を表示してるよ。曲名タップでApple Music、右のボタンで試聴できるよ。")) {
+                showCatalog(term, "「" + term + "」の曲を表示中。曲名をタップすると" + (configuredDeveloperToken() ? "この画面でフル再生" : "Apple Musicアプリでフル再生") + "、右のボタンで試聴できるよ。");
+              } else if (!showCatalog(term, "「" + term + "」は今探せなかったから、おすすめの曲を表示してるよ。曲名タップでフル再生、右のボタンで試聴できるよ。")) {
                 setMusicStatus("曲を探せなかったよ。通信環境を確認して、もう一度検索してみてね。");
               }
             });
         }
         function ensureMusicLoaded() {
+          renderAppleMusicSettings();
+          updateLibraryUI();
+          if (configuredDeveloperToken()) {
+            initMusicKit().then(function () {
+              if (mkAuthorized && !mkLibraryLoaded) loadLibrary(mkLibraryTab);
+            }).catch(function () {
+              setLibraryStatus("MusicKitを初期化できませんでした。開発者トークンの期限・署名・originを確認してください。");
+            });
+          }
           if (musicLoaded) return;
           musicLoaded = true;
           /* playable songs right away, live results replace them */
-          showCatalog("YOASOBI", "おすすめの曲だよ。曲名をタップするとApple Musicアプリでフル再生、右のボタンで試聴できるよ。");
+          showCatalog("YOASOBI", "おすすめの曲だよ。曲名をタップすると" + (configuredDeveloperToken() ? "この画面でフル再生" : "Apple Musicアプリでフル再生") + "、右のボタンで試聴できるよ。");
           searchMusic("YOASOBI", { initial: true });
         }
         $("musicSearchForm").addEventListener("submit", function (e) {
@@ -2736,6 +3536,23 @@ input,select,textarea{font-size:16px !important}
             searchMusic(chip.getAttribute("data-term"));
           });
         });
+
+        $("musicKitLogin").addEventListener("click", function () { authorizeMusicKit(false); });
+        $("libraryRefresh").addEventListener("click", function () { loadLibrary(mkLibraryTab); });
+        $("musicKitLogout").addEventListener("click", logoutMusicKit);
+        $("musicKitSettings").addEventListener("click", function () { openPanel("settings"); });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-library-tab]"), function (tab) {
+          tab.addEventListener("click", function () {
+            loadLibrary(tab.getAttribute("data-library-tab"));
+          });
+        });
+        renderAppleMusicSettings();
+        updateLibraryUI();
+        if (configuredDeveloperToken()) {
+          initMusicKit().catch(function () {
+            setLibraryStatus("MusicKitを初期化できませんでした。開発者トークンの期限・署名・originを確認してください。");
+          });
+        }
 
         /* settings switches & swatches */
         function wireSwitch(id, onChange) {
@@ -3134,7 +3951,10 @@ input,select,textarea{font-size:16px !important}
            through. A snapshot of all preset cities baked in at build
            time renders instantly and stays up if both channels are
            blocked, labeled with its as-of time. */
-        var weatherState = { lat: 35.6762, lon: 139.6503, place: "東京", preset: true, summary: null };
+        var weatherState = {
+          lat: 35.6762, lon: 139.6503, place: "東京", preset: true, summary: null,
+          phase: "", phaseLabel: "", sunrise: null, sunset: null, placeLabel: "東京"
+        };
         var weatherSeq = 0;
         var WX_SNAPSHOT = {"asOf":"12月19日 10:54","cities":{"東京":{"current":{"time":"2026-12-19T10:45","interval":900,"temperature_2m":10.0,"weather_code":1,"is_day":1},"daily":{"time":["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23"],"weather_code":[3,61,61,3,3],"temperature_2m_max":[12.4,6.9,4.6,7.7,10.7],"temperature_2m_min":[6.3,0.9,0.7,-1.4,-0.1],"precipitation_probability_max":[0,100,100,18,14]}},"大阪":{"current":{"time":"2026-12-19T10:45","interval":900,"temperature_2m":9.0,"weather_code":2,"is_day":1},"daily":{"time":["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23"],"weather_code":[3,61,61,45,51],"temperature_2m_max":[11.3,9.5,9.8,11.4,13.2],"temperature_2m_min":[6.7,4.8,5.3,1.8,1.7],"precipitation_probability_max":[0,92,67,2,9]}},"名古屋":{"current":{"time":"2026-12-19T10:45","interval":900,"temperature_2m":9.5,"weather_code":2,"is_day":1},"daily":{"time":["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23"],"weather_code":[2,55,61,0,3],"temperature_2m_max":[12.3,9.1,7.2,11.2,13.0],"temperature_2m_min":[6.2,4.5,4.5,0.9,0.1],"precipitation_probability_max":[0,100,98,4,5]}},"札幌":{"current":{"time":"2026-12-19T10:45","interval":900,"temperature_2m":-3.0,"weather_code":2,"is_day":1},"daily":{"time":["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23"],"weather_code":[2,71,3,3,85],"temperature_2m_max":[-2.8,-4.9,-4.4,0.3,1.6],"temperature_2m_min":[-6.0,-15.8,-20.5,-11.3,-14.5],"precipitation_probability_max":[98,69,30,51,18]}},"仙台":{"current":{"time":"2026-12-19T10:45","interval":900,"temperature_2m":6.1,"weather_code":1,"is_day":1},"daily":{"time":["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23"],"weather_code":[2,3,71,45,1],"temperature_2m_max":[6.6,3.2,1.5,7.1,9.4],"temperature_2m_min":[2.3,-0.5,-2.0,-4.1,-1.7],"precipitation_probability_max":[4,21,25,2,0]}},"広島":{"current":{"time":"2026-12-19T10:45","interval":900,"temperature_2m":10.1,"weather_code":2,"is_day":1},"daily":{"time":["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23"],"weather_code":[3,53,53,0,3],"temperature_2m_max":[13.0,8.8,10.0,12.6,13.8],"temperature_2m_min":[6.8,6.0,5.7,1.0,1.7],"precipitation_probability_max":[22,94,6,0,8]}},"福岡":{"current":{"time":"2026-12-19T10:45","interval":900,"temperature_2m":11.5,"weather_code":2,"is_day":1},"daily":{"time":["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23"],"weather_code":[3,63,61,3,3],"temperature_2m_max":[12.8,11.5,13.8,12.8,13.3],"temperature_2m_min":[10.1,9.1,8.8,5.0,3.8],"precipitation_probability_max":[64,100,47,6,15]}},"那覇":{"current":{"time":"2026-12-19T10:45","interval":900,"temperature_2m":22.6,"weather_code":80,"is_day":1},"daily":{"time":["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23"],"weather_code":[82,95,3,3,81],"temperature_2m_max":[24.1,22.8,17.9,21.0,21.3],"temperature_2m_min":[21.2,17.6,15.3,15.4,18.0],"precipitation_probability_max":[99,100,31,11,53]}}}};
         var WX_CITIES = [
@@ -3207,6 +4027,59 @@ input,select,textarea{font-size:16px !important}
           });
         })();
 
+
+        var PHASE_LABELS = {
+          dawn: "朝焼け", morning: "朝", day: "昼", dusk: "夕方", night: "夜"
+        };
+        function parseLocalDateTime(value) {
+          if (!value) return null;
+          var d = new Date(value);
+          return isNaN(d.getTime()) ? null : d;
+        }
+        function phaseFromSun(now, sunrise, sunset) {
+          if (sunrise && sunset) {
+            var t = now.getTime(), rise = sunrise.getTime(), set = sunset.getTime();
+            if (t >= rise - 45 * 60000 && t < rise + 60 * 60000) return "dawn";
+            if (t >= rise + 60 * 60000 && now.getHours() < 11) return "morning";
+            if (t >= set - 90 * 60000 && t < set + 45 * 60000) return "dusk";
+            if (t > rise && t < set) return "day";
+            return "night";
+          }
+          var h = now.getHours() + now.getMinutes() / 60;
+          if (h >= 5 && h < 7.5) return "dawn";
+          if (h >= 7.5 && h < 11) return "morning";
+          if (h >= 11 && h < 16.5) return "day";
+          if (h >= 16.5 && h < 19.5) return "dusk";
+          return "night";
+        }
+        function applyDayPhase(now, sunrise, sunset, placeLabel) {
+          now = now || new Date();
+          if (sunrise !== undefined) weatherState.sunrise = sunrise;
+          if (sunset !== undefined) weatherState.sunset = sunset;
+          if (placeLabel) weatherState.placeLabel = placeLabel;
+          var phase = phaseFromSun(now, weatherState.sunrise, weatherState.sunset);
+          weatherState.phase = phase;
+          weatherState.phaseLabel = PHASE_LABELS[phase];
+          document.body.setAttribute("data-phase", phase);
+          document.body.setAttribute("data-day",
+            phase === "night" ? "0" : "1");
+          var phaseEl = $("wxPhase");
+          if (phaseEl) {
+            var sunText = weatherState.sunrise && weatherState.sunset
+              ? "日の出 " + pad(weatherState.sunrise.getHours()) + ":" + pad(weatherState.sunrise.getMinutes()) +
+                " ・ 日の入り " + pad(weatherState.sunset.getHours()) + ":" + pad(weatherState.sunset.getMinutes())
+              : "日の出・日の入り取得待ち（時刻で判定中）";
+            phaseEl.innerHTML = "";
+            var strong = document.createElement("strong");
+            strong.textContent = "今は" + weatherState.phaseLabel;
+            var span = document.createElement("span");
+            span.textContent = sunText;
+            phaseEl.appendChild(strong);
+            phaseEl.appendChild(span);
+          }
+          return phase;
+        }
+
         /* snapshotAsOf is set only for the baked-in snapshot; live data
            passes null. Day/night for a snapshot follows the local clock
            so the background still matches the time of day. */
@@ -3215,14 +4088,22 @@ input,select,textarea{font-size:16px !important}
           var info = wmo(cur.weather_code);
           var temp = Math.round(cur.temperature_2m);
           var now = new Date();
-          var isDay = snapshotAsOf
-            ? (now.getHours() >= 6 && now.getHours() < 18)
-            : !!cur.is_day;
+          var todayKeyForSun = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+          var sunBase = daily.time.indexOf(todayKeyForSun);
+          if (sunBase < 0) sunBase = 0;
+          var sunrise = daily.sunrise ? parseLocalDateTime(daily.sunrise[sunBase]) : null;
+          var sunset = daily.sunset ? parseLocalDateTime(daily.sunset[sunBase]) : null;
+          /* A baked-in snapshot has no sunrise/sunset; keep any live
+             values already known and otherwise judge by local time. */
+          if (snapshotAsOf && !sunrise && weatherState.sunrise) sunrise = weatherState.sunrise;
+          if (snapshotAsOf && !sunset && weatherState.sunset) sunset = weatherState.sunset;
+          var phase = applyDayPhase(now, sunrise, sunset, placeLabel);
+          var isDay = phase !== "night";
           document.body.setAttribute("data-wx", info[1]);
           document.body.setAttribute("data-day", isDay ? "1" : "0");
-          $("wxChip").textContent = placeLabel + " " + temp + "° " + info[0];
+          $("wxChip").textContent = placeLabel + " " + temp + "° " + info[0] + "・" + weatherState.phaseLabel;
           $("wWxIcon").innerHTML = WX_ICONS[info[1]] || WX_ICONS.cloudy;
-          $("wWxText").textContent = temp + "° " + info[0];
+          $("wWxText").textContent = temp + "° " + info[0] + "・" + weatherState.phaseLabel;
           $("wxTemp").textContent = temp + "°";
           $("wxCond").textContent = placeLabel + "・" + info[0];
           /* a snapshot viewed on a later day still lines its daily
@@ -3234,16 +4115,16 @@ input,select,textarea{font-size:16px !important}
           var lo = Math.round(daily.temperature_2m_min[base]);
           var precip = daily.precipitation_probability_max[base];
           $("wxSub").textContent =
-            "最高 " + hi + "° / 最低 " + lo + "°" +
+            "今は" + weatherState.phaseLabel + "・最高 " + hi + "° / 最低 " + lo + "°" +
             (precip != null ? "・降水確率 " + precip + "%" : "");
           $("wWxDetail").textContent =
-            placeLabel + "　最高 " + hi + "° / 最低 " + lo + "°" +
+            placeLabel + "　" + weatherState.phaseLabel + "　最高 " + hi + "° / 最低 " + lo + "°" +
             (precip != null ? "・降水 " + precip + "%" : "");
           $("wxNote").textContent = snapshotAsOf
-            ? "背景の演出は表示中の天気に連動中（" + snapshotAsOf +
+            ? "背景は天気と空の時間帯（朝焼け・朝・昼・夕方・夜）に連動中です（" + snapshotAsOf +
               "時点の天気を表示中。新しい天気を取得できたら自動で更新します）。天気データ：Open-Meteo"
-            : "背景の演出は表示中の天気に連動中（" + pad(now.getHours()) + ":" + pad(now.getMinutes()) +
-              " 更新）。天気データ：Open-Meteo";
+            : "背景は天気と、日の出・日の入りから判定した空の時間帯（朝焼け・朝・昼・夕方・夜）に連動中です（" +
+              pad(now.getHours()) + ":" + pad(now.getMinutes()) + " 更新）。天気データ：Open-Meteo";
           var html = "";
           var dayLabels = ["明日", "明後日"];
           for (var i = base + 1; i <= base + 4 && i < daily.time.length; i++) {
@@ -3300,7 +4181,7 @@ input,select,textarea{font-size:16px !important}
             "https://api.open-meteo.com/v1/forecast?latitude=" + weatherState.lat +
             "&longitude=" + weatherState.lon +
             "&current=temperature_2m,weather_code,is_day" +
-            "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+            "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset" +
             "&timezone=Asia%2FTokyo&forecast_days=5";
           /* the JSONP bridge only ever sees preset-city coordinates */
           var jsonpUrl = weatherState.preset
@@ -3359,8 +4240,20 @@ input,select,textarea{font-size:16px !important}
             { timeout: 10000, maximumAge: 600000 }
           );
         });
+        applyDayPhase(new Date(), null, null, weatherState.place);
         fetchWeather();
         setInterval(fetchWeather, 30 * 60 * 1000);
+        setInterval(function () {
+          var before = weatherState.phase;
+          var phase = applyDayPhase(new Date());
+          if (phase !== before && weatherState.summary) {
+            /* Keep chip/widget labels in step when dawn/dusk rolls over. */
+            var chip = $("wxChip");
+            if (chip && weatherState.phaseLabel) {
+              chip.textContent = chip.textContent.replace(/・(朝焼け|朝|昼|夕方|夜)$/, "・" + weatherState.phaseLabel);
+            }
+          }
+        }, 60 * 1000);
       })();
     </script>
   
@@ -3370,25 +4263,105 @@ input,select,textarea{font-size:16px !important}
 var $=function(id){return document.getElementById(id)};
 function clientId(){return ((window.APP_CONFIG&&window.APP_CONFIG.GOOGLE_CLIENT_ID)||(window.CONFIG&&window.CONFIG.GOOGLE_CLIENT_ID))||localStorage.getItem("gClientId")||""}
 function icalUrl(){return localStorage.getItem("gIcalUrl")||""}
-var token=null, tokenClient=null, taskListId=null, icalSeq=0;
+var token=null, tokenExpiresAt=0, tokenClient=null, tokenClientCid="", taskListId=null, icalSeq=0;
 function esc(s){return String(s||"").replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function goSettings(){var b=document.querySelector('[data-panel="settings"]');if(b)b.click()}
 function wireSettingsButtons(root){
  (root||document).querySelectorAll(".g-go-settings").forEach(function(b){b.onclick=goSettings});
+ (root||document).querySelectorAll(".g-login-btn").forEach(function(b){b.onclick=function(){login(true)}});
+}
+function googleConfigClientId(){
+ return String((window.APP_CONFIG&&window.APP_CONFIG.GOOGLE_CLIENT_ID)||(window.CONFIG&&window.CONFIG.GOOGLE_CLIENT_ID)||"").trim();
+}
+function saveGoogleSession(accessToken,expiresIn){
+ token=accessToken||null;
+ var seconds=Number(expiresIn)||3600;
+ tokenExpiresAt=token?Date.now()+Math.max(60,seconds-60)*1000:0;
+ try{
+  if(token){
+   localStorage.setItem("gAccessToken",token);
+   localStorage.setItem("gTokenExpiresAt",String(tokenExpiresAt));
+   localStorage.setItem("gTokenClientId",clientId());
+  }
+ }catch(e){}
+}
+function clearGoogleSession(){
+ token=null; tokenExpiresAt=0;
+ try{
+  localStorage.removeItem("gAccessToken");
+  localStorage.removeItem("gTokenExpiresAt");
+  localStorage.removeItem("gTokenClientId");
+ }catch(e){}
+}
+function storedGoogleSessionExpired(){
+ try{
+  var exp=Number(localStorage.getItem("gTokenExpiresAt")||0);
+  return !!exp&&exp<=Date.now()+60000;
+ }catch(e){return false}
+}
+function restoreGoogleSession(){
+ var cid=clientId();
+ if(!cid)return false;
+ try{
+  var saved=localStorage.getItem("gAccessToken")||"";
+  var exp=Number(localStorage.getItem("gTokenExpiresAt")||0);
+  var savedCid=localStorage.getItem("gTokenClientId")||"";
+  if(saved&&savedCid===cid&&exp>Date.now()+60000){
+   token=saved; tokenExpiresAt=exp; return true;
+  }
+ }catch(e){}
+ token=null; tokenExpiresAt=0;
+ return false;
+}
+function googleLoginLabel(){
+ if(token)return "予定・TODOを更新";
+ return storedGoogleSessionExpired()?"Googleで再承認する":"Googleでログイン";
 }
 function setupUI(){
  var box=$("googleSettings"); if(!box)return;
- var cid=clientId(), ical=icalUrl();
+ var cid=clientId(), ical=icalUrl(), configCid=googleConfigClientId();
  var origin=(location.protocol==="http:"||location.protocol==="https:")?location.origin:"https://j4vpknwr65-ctrl.github.io";
  var status;
- if(token)status="Googleログイン済みです。予定とTODOを表示しています。";
- else if(ical&&cid)status="iCal URLとクライアントIDが設定済みです。予定はiCal方式で表示し、TODOは「Googleにログイン」後に表示されます。";
- else if(ical)status="iCal URLが設定済みです。予定を表示しています。TODOを使う場合は下のログイン方式も設定してください。";
- else if(cid)status="クライアントID設定済みです。「Googleにログイン」を押してください。";
- else status="未設定です。予定だけなら、上のiCal URL方式がいちばん簡単です。";
- box.innerHTML=
- '<h4 class="g-subhead">かんたん方式：予定だけ表示（iCal URL）</h4>'+
- '<p class="pane-note">Googleカレンダーの「非公開iCal形式のURL」を貼るだけで、今日から7日分の予定を表示できます。ログインやGoogle Cloudの設定は不要です。</p>'+
+ if(token){
+  var until=new Date(tokenExpiresAt);
+  status="Google連携中です。予定とTODOを自動で読み込みます。ログインは "+
+   ("0"+until.getHours()).slice(-2)+":"+("0"+until.getMinutes()).slice(-2)+"頃まで有効です。";
+ }else if(cid&&storedGoogleSessionExpired()){
+  status="クライアントIDは保存済みです。ログインの期限が切れているので、「Googleで再承認する」を押して承認してください。";
+ }else if(cid){
+  status="クライアントIDは保存済みです。あとは「Googleでログイン」を押して承認するだけです。";
+ }else if(ical){
+  status="iCal URLで予定を表示中です。TODOも使う場合は、下の手順でクライアントIDを一度だけ設定してください。";
+ }else{
+  status="最初に一度だけクライアントIDを設定すれば、以降は「Googleでログイン」の承認だけで予定とTODOが連携します。";
+ }
+ var loginHtml=
+ '<h4 class="g-subhead">ログイン方式：予定＋TODO（おすすめ）</h4>'+
+ '<p class="pane-note">クライアントIDを一度貼って保存すれば、次回からは「Googleでログイン」を押して承認画面で許可するだけです。ログインが有効な間は、開き直しても予定とTODOを自動で読み込みます。</p>'+
+ '<input class="g-input" id="gCid" type="text" placeholder="xxxx.apps.googleusercontent.com" value="'+esc(cid)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Google OAuthクライアントID"'+(configCid?' readonly':'')+'>'+
+ (configCid?'<p class="pane-note">config.jsのクライアントIDを使用しています。</p>':'')+
+ '<div class="talk-actions">'+
+ (configCid?'':'<button class="pill-btn" id="gSave" type="button">保存してGoogleにログイン</button>')+
+ '<button class="g-btn" id="gLogin" type="button">'+esc(googleLoginLabel())+'</button>'+
+ (token?'<button class="pill-btn" id="gLogout" type="button">ログアウト</button>':'')+
+ '</div>'+
+ '<p class="pane-note" id="gStatus">'+esc(status)+'</p>'+
+ (cid?'':'<p class="pane-note"><b>クライアントIDの作り方（最初の一度だけ）</b></p>'+
+ '<div class="talk-actions">'+
+ '<a class="g-link" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">認証情報（クライアントID作成）を開く</a>'+
+ '<a class="g-link" href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" rel="noopener noreferrer">OAuth同意画面を開く</a>'+
+ '<a class="g-link" href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com" target="_blank" rel="noopener noreferrer">Calendar APIを有効化</a>'+
+ '<a class="g-link" href="https://console.cloud.google.com/apis/library/tasks.googleapis.com" target="_blank" rel="noopener noreferrer">Tasks APIを有効化</a></div>'+
+ '<ol class="g-steps"><li>Google Cloudでプロジェクトを作成する</li>'+
+ '<li>上のリンクから Google Calendar API と Google Tasks API を有効化する</li>'+
+ '<li>「OAuth同意画面」で「外部」を選び、アプリ名とメールを入力して保存。テストユーザーに自分のGmailを追加する</li>'+
+ '<li>「認証情報」→「認証情報を作成」→「OAuthクライアントID」→「ウェブアプリケーション」</li>'+
+ '<li>「承認済みのJavaScript生成元」に <b>'+esc(origin)+'</b> を追加して作成する（パスは付けない）</li>'+
+ '<li>表示されたクライアントIDをコピーして、上の欄に貼り付け、「保存してGoogleにログイン」を押す</li></ol>'+
+ '<div class="talk-actions"><button class="pill-btn" id="gCopyOrigin" type="button">生成元をコピー</button></div>');
+ var icalHtml=
+ '<h4 class="g-subhead">かんたん方式：予定だけ表示（iCal URL・任意）</h4>'+
+ '<p class="pane-note">Googleカレンダーの「非公開iCal形式のURL」を貼るだけで、今日から7日分の予定を表示できます。TODOは表示されません。ログイン済みの間はログイン方式を優先します。</p>'+
  '<ol class="g-steps">'+
  '<li><a class="g-link" href="https://calendar.google.com/calendar/u/0/r/settings" target="_blank" rel="noopener noreferrer">Googleカレンダー設定を開く</a></li>'+
  '<li>左側で表示したいカレンダーを選ぶ（「マイカレンダーの設定」→対象カレンダー）</li>'+
@@ -3398,36 +4371,50 @@ function setupUI(){
  '<div class="talk-actions"><button class="g-btn" id="gIcalSave" type="button">iCal URLを保存して予定を表示</button>'+
  (ical?'<button class="pill-btn" id="gIcalDelete" type="button">iCal URLを削除</button>':'')+'</div>'+
  '<p class="pane-note g-warn"><b>このURLは秘密です。</b>知っている人は予定を見られます。誰にも送らないでください。URLはこの端末のブラウザ（localStorage）にだけ保存されます。取得はまず直接試し、ブラウザの制限（CORS）で失敗した場合だけ中継サービス経由を試します。その場合、URLが中継サービスに送られます。</p>'+
- '<p class="pane-note" id="gIcalStatus"></p>'+
- '<h4 class="g-subhead">ログイン方式：予定＋TODO</h4>'+
- '<p class="pane-note">Google TODOの表示・追加・完了には、Google Cloudで作った「OAuthクライアントID」とGoogleログインが必要です。予定は、ログイン済みの間はこちらを優先し、未ログイン時は上のiCal方式で表示します。</p>'+
- '<div class="talk-actions">'+
- '<a class="g-link" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">認証情報（クライアントID作成）を開く</a>'+
- '<a class="g-link" href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" rel="noopener noreferrer">OAuth同意画面を開く</a>'+
- '<a class="g-link" href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com" target="_blank" rel="noopener noreferrer">Calendar APIを有効化</a>'+
- '<a class="g-link" href="https://console.cloud.google.com/apis/library/tasks.googleapis.com" target="_blank" rel="noopener noreferrer">Tasks APIを有効化</a></div>'+
- '<input class="g-input" id="gCid" type="text" placeholder="xxxx.apps.googleusercontent.com" value="'+esc(cid)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Google OAuthクライアントID">'+
- '<div class="talk-actions"><button class="pill-btn" id="gSave" type="button">クライアントIDを保存</button>'+
- '<button class="g-btn" id="gLogin" type="button">Googleにログイン</button></div>'+
- '<p class="pane-note" id="gStatus">'+esc(status)+'</p>'+
- '<ol class="g-steps"><li>Google Cloudでプロジェクトを作成する</li>'+
- '<li>上のリンクから Google Calendar API と Google Tasks API を有効化する</li>'+
- '<li>「OAuth同意画面」で「外部」を選び、アプリ名とメールを入力して保存。テストユーザーに自分のGmailを追加する</li>'+
- '<li>「認証情報」→「認証情報を作成」→「OAuthクライアントID」→「ウェブアプリケーション」</li>'+
- '<li>「承認済みのJavaScript生成元」に <b>'+esc(origin)+'</b> を追加して作成する（パスは付けない）</li>'+
- '<li>表示されたクライアントIDをコピーして、上の欄に貼り付けて保存する</li></ol>';
+ '<p class="pane-note" id="gIcalStatus"></p>';
+ box.innerHTML=loginHtml+icalHtml;
  $("gIcalSave").onclick=saveIcal;
  if($("gIcalDelete"))$("gIcalDelete").onclick=function(){
   localStorage.removeItem("gIcalUrl"); icalSeq++; setupUI();
   if(token)loadCalendar(); else renderScheduleUnset();
  };
- $("gSave").onclick=function(){
-  localStorage.setItem("gClientId",$("gCid").value.trim());
-  token=null; tokenClient=null; setupUI();
-  if(icalUrl())loadIcalCalendar(); else renderScheduleUnset();
-  renderTasksUnset();
+ if($("gSave"))$("gSave").onclick=saveClientIdAndLogin;
+ $("gLogin").onclick=function(){
+  if(token){loadAll();return}
+  login(storedGoogleSessionExpired());
  };
- $("gLogin").onclick=login;
+ if($("gLogout"))$("gLogout").onclick=logoutGoogle;
+ if($("gCopyOrigin"))$("gCopyOrigin").onclick=function(){
+  var done=function(){var st=$("gStatus");if(st)st.textContent="生成元をコピーしました："+origin};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(origin).then(done).catch(function(){prompt("承認済みのJavaScript生成元",origin)});
+  }else prompt("承認済みのJavaScript生成元",origin);
+ };
+}
+function saveClientIdAndLogin(){
+ var input=$("gCid");
+ var value=input?input.value.trim():"";
+ if(!/^[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(value)){
+  alert("クライアントIDの形式を確認してください。末尾が .apps.googleusercontent.com の文字列を貼り付けてください。");
+  return;
+ }
+ var previous=clientId();
+ try{localStorage.setItem("gClientId",value)}catch(e){}
+ if(previous&&previous!==value){
+  clearGoogleSession(); tokenClient=null; tokenClientCid="";
+ }
+ setupUI();
+ login(false);
+}
+function logoutGoogle(){
+ var old=token;
+ clearGoogleSession();
+ if(old&&window.google&&google.accounts&&google.accounts.oauth2&&google.accounts.oauth2.revoke){
+  try{google.accounts.oauth2.revoke(old,function(){})}catch(e){}
+ }
+ setupUI();
+ if(icalUrl())loadIcalCalendar(); else renderScheduleUnset();
+ renderTasksUnset();
 }
 function normalizeIcalUrl(value){
  var v=String(value||"").trim();
@@ -3449,32 +4436,69 @@ function saveIcal(){
 }
 function renderScheduleUnset(){
  if(token||icalUrl())return;
- $("gcalBox").innerHTML='<p class="pane-note">予定が未設定です。設定画面でGoogleカレンダーの非公開iCal URLを貼るか、Googleにログインしてください。</p><div class="talk-actions"><button class="g-btn g-go-settings" type="button">設定を開く</button></div>';
+ var cid=clientId();
+ $("gcalBox").innerHTML='<p class="pane-note">'+(cid?
+  '予定を表示するにはGoogleの承認が必要です。下のボタンを押して許可してください。':
+  '予定が未設定です。設定画面でクライアントIDを一度設定するか、Googleカレンダーの非公開iCal URLを貼ってください。')+
+  '</p><div class="talk-actions">'+(cid?
+  '<button class="g-btn g-login-btn" type="button">'+esc(googleLoginLabel())+'</button>':'')+
+  '<button class="pill-btn g-go-settings" type="button">設定を開く</button></div>';
  wireSettingsButtons($("gcalBox"));
 }
 function renderTasksUnset(){
  if(token)return;
- $("gtasksBox").innerHTML='<p class="pane-note">TODOはGoogleログイン方式で表示されます。設定画面でクライアントIDを貼り付け、「Googleにログイン」を押してください。</p><div class="talk-actions"><button class="g-btn g-go-settings" type="button">設定を開く</button></div>';
+ var cid=clientId();
+ $("gtasksBox").innerHTML='<p class="pane-note">'+(cid?
+  'TODOを表示するにはGoogleの承認が必要です。下のボタンを押して許可してください。':
+  'TODOはGoogleログイン方式で表示されます。設定画面でクライアントIDを一度だけ設定してください。')+
+  '</p><div class="talk-actions">'+(cid?
+  '<button class="g-btn g-login-btn" type="button">'+esc(googleLoginLabel())+'</button>':'')+
+  '<button class="pill-btn g-go-settings" type="button">設定を開く</button></div>';
  wireSettingsButtons($("gtasksBox"));
 }
 function renderUnset(){renderScheduleUnset();renderTasksUnset()}
-function login(){
+function login(reauth){
  var cid=clientId();
- if(!cid){alert("先にクライアントIDを貼り付けて保存してください");return}
- if(!window.google||!google.accounts){alert("Googleの読み込み中です。少し待ってからもう一度押してください");return}
- if(!tokenClient){
-  tokenClient=google.accounts.oauth2.initTokenClient({client_id:cid,scope:"https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/tasks",callback:function(r){
-   if(r.error){alert("ログインできませんでした: "+r.error);return}
-   token=r.access_token; setupUI(); loadAll();
-  }});
+ if(!cid){
+  alert("先に設定画面でクライアントIDを貼り付けて保存してください");
+  goSettings(); return;
  }
- tokenClient.requestAccessToken({prompt:token?"":"consent"});
+ if(token&&tokenExpiresAt>Date.now()+60000){loadAll();return}
+ if(!window.google||!google.accounts||!google.accounts.oauth2){
+  alert("Googleの読み込み中です。少し待ってからもう一度押してください");
+  return;
+ }
+ var status=$("gStatus");
+ if(status)status.textContent="Googleの承認画面を開いています。許可すると予定とTODOを自動で読み込みます。";
+ if(!tokenClient||tokenClientCid!==cid){
+  tokenClientCid=cid;
+  tokenClient=google.accounts.oauth2.initTokenClient({
+   client_id:cid,
+   scope:"https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/tasks",
+   callback:function(r){
+    if(!r||r.error||!r.access_token){
+     clearGoogleSession(); setupUI(); renderUnset();
+     alert("Googleにログインできませんでした。承認画面で許可したか確認して、もう一度押してください。");
+     return;
+    }
+    saveGoogleSession(r.access_token,r.expires_in);
+    setupUI(); loadAll();
+   },
+   error_callback:function(){
+    var st=$("gStatus");
+    if(st)st.textContent="承認画面が閉じられました。連携する場合は、もう一度「Googleでログイン」を押してください。";
+   }
+  });
+ }
+ /* Empty prompt lets Google show only the account/consent steps that are
+    actually needed; after the first approval this is normally one tap. */
+ tokenClient.requestAccessToken({prompt:""});
 }
 function api(url,opt){
  opt=opt||{}; opt.headers=Object.assign({Authorization:"Bearer "+token,"Content-Type":"application/json"},opt.headers||{});
  return fetch(url,opt).then(function(r){
   if(r.status===401){
-   token=null; setupUI();
+   clearGoogleSession(); setupUI();
    if(icalUrl())loadIcalCalendar(); else renderScheduleUnset();
    renderTasksUnset();
    throw new Error("auth");
@@ -3561,7 +4585,10 @@ function addTask(){
 function completeTask(id){
  api("https://tasks.googleapis.com/tasks/v1/lists/"+taskListId+"/tasks/"+id,{method:"PATCH",body:JSON.stringify({status:"completed"})}).then(loadTasks);
 }
-function loadAll(){loadCalendar();loadTasks()}
+function loadAll(){
+ var jobs=[loadCalendar(),loadTasks()];
+ return Promise.allSettled?Promise.allSettled(jobs):Promise.all(jobs.map(function(j){return j.catch(function(){})}));
+}
 
 /* ---------- iCal (ICS) ---------- */
 function fetchTextTimeout(url,ms){
@@ -3868,9 +4895,21 @@ function expandRecurring(ev,rangeStart,rangeEnd,overrides,addOccurrence){
  }
 }
 
+var restoredGoogle=restoreGoogleSession();
 setupUI();
-if(icalUrl())loadIcalCalendar(); else renderScheduleUnset();
-renderTasksUnset();
+if(restoredGoogle){
+ loadAll();
+}else{
+ if(icalUrl())loadIcalCalendar(); else renderScheduleUnset();
+ renderTasksUnset();
+}
+setInterval(function(){
+ if(token&&tokenExpiresAt&&tokenExpiresAt<=Date.now()+60000){
+  clearGoogleSession(); setupUI();
+  if(icalUrl())loadIcalCalendar(); else renderScheduleUnset();
+  renderTasksUnset();
+ }
+},60000);
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
 })();
 </script>
