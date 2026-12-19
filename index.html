@@ -1023,17 +1023,33 @@
         color: var(--ink-dim); font-size: 12.5px; line-height: 1.45;
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
-      .track .tplay {
-        flex: none; display: grid; place-items: center;
-        width: 40px; height: 40px; border-radius: 50%;
-        border: 1.5px solid var(--line);
-        background: rgba(255, 255, 255, 0.07);
-        font-size: 13px; color: var(--ink);
+      .track-main {
+        display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0;
+        padding: 0; border: none; background: none; color: inherit;
+        text-align: left; font-family: inherit;
       }
-      .track[aria-current="true"] .tplay {
+      .track-preview {
+        flex: none; min-width: 64px; height: 40px; padding: 0 12px;
+        border-radius: 999px; border: 1.5px solid var(--line);
+        background: rgba(255, 255, 255, 0.07);
+        font-family: inherit; font-size: 12.5px; font-weight: 900; color: var(--ink);
+        white-space: nowrap;
+      }
+      .track-preview:active { transform: scale(0.95); }
+      .track-preview:disabled { opacity: 0.42; }
+      .track[aria-current="true"] .track-preview {
         background: var(--accent); border-color: var(--accent); color: #fff;
         box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 65%, transparent);
       }
+      .np-apple {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        width: 100%; margin-top: 12px; padding: 13px 16px;
+        border: none; border-radius: 999px;
+        background: linear-gradient(140deg, #fa2d48, #fc3c44);
+        color: #fff; font-family: inherit; font-size: 15px; font-weight: 900;
+        box-shadow: 0 8px 22px rgba(250, 45, 72, 0.38);
+      }
+      .np-apple:active { transform: scale(0.98); }
       .now-playing {
         margin-top: 14px; padding: 14px;
         border: 1.5px solid color-mix(in srgb, var(--accent) 50%, var(--line));
@@ -1058,6 +1074,7 @@
         border: 1px solid var(--line); color: var(--ink-dim);
         font-size: 11px; font-weight: 900; white-space: nowrap;
       }
+      .np-badge[hidden] { display: none; }
       .np-progress { display: flex; align-items: center; gap: 9px; margin-top: 13px; }
       .np-time {
         flex: none; min-width: 34px; text-align: center;
@@ -1082,13 +1099,6 @@
         box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 70%, transparent);
       }
       .np-play:active { transform: scale(0.93); }
-      .np-embed-label { margin: 15px 2px 8px; font-size: 13.5px; font-weight: 900; line-height: 1.55; }
-      .np-embed-label span { display: block; color: var(--ink-dim); font-size: 12px; font-weight: 700; }
-      .apple-embed {
-        display: block; width: 100%; height: 150px;
-        border: 0; border-radius: 16px; overflow: hidden;
-        background: rgba(255, 255, 255, 0.06);
-      }
 
       /* iPhone help pane */
       .help-intro { margin: 0 0 6px; color: var(--ink-dim); font-size: 13.5px; line-height: 1.65; }
@@ -1493,7 +1503,13 @@ input,select,textarea{font-size:16px !important}
 .g-row .main{flex:1;min-width:0}.g-row .title{font-weight:800;word-break:break-word}.g-row .sub{color:var(--ink-dim);font-size:13px}
 .g-check{width:26px;height:26px;border-radius:50%;border:2px solid var(--accent-2);background:transparent;color:#fff;flex:none;cursor:pointer}
 .g-add{display:flex;gap:8px;margin:10px 0}.g-add input{flex:1;min-width:0;padding:10px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink)}
-.g-steps{color:var(--ink-dim);font-size:13.5px;line-height:1.7;padding-left:1.2em}
+.g-steps{color:var(--ink-dim);font-size:13.5px;line-height:1.7;padding-left:1.2em;margin:8px 0}
+.g-subhead{margin:16px 0 2px;font-size:14.5px;font-weight:900}
+.g-subhead:first-child{margin-top:4px}
+.g-link{display:inline-flex;align-items:center;min-height:38px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font-size:13.5px;font-weight:900;text-decoration:none}
+.g-link:active{transform:scale(.97)}
+.g-input{font-size:16px;box-sizing:border-box}
+.g-warn{border:1px solid rgba(255,205,90,.45);background:rgba(255,190,60,.1);border-radius:14px;padding:10px 12px}
 </style></head>
   <body data-wx="clear" data-day="0">
     <main class="stage" id="stage">
@@ -1660,11 +1676,11 @@ input,select,textarea{font-size:16px !important}
       </div>
 
       <div class="pane" data-pane="schedule">
-        <div id="gcalBox"><p class="pane-note">Google連携を設定すると、今日から7日分の予定がここに表示されます。設定画面でクライアントIDを貼り付けてください。</p></div>
+        <div id="gcalBox"><p class="pane-note">設定画面で、Googleカレンダーの非公開iCal URLを貼るか、Googleにログインすると、今日から7日分の予定がここに表示されます。</p></div>
       </div>
 
       <div class="pane" data-pane="memo">
-        <div id="gtasksBox"><p class="pane-note">Google連携を設定すると、Google TODOがここに表示されます。設定画面でクライアントIDを貼り付けてください。</p></div>
+        <div id="gtasksBox"><p class="pane-note">TODOはGoogleログイン方式で表示されます。設定画面でクライアントIDを貼り付けてください。</p></div>
         <textarea class="memo" id="memoText" hidden></textarea>
         <span id="memoCount" hidden>0文字</span>
       </div>
@@ -1704,7 +1720,7 @@ input,select,textarea{font-size:16px !important}
           <button class="music-chip" type="button" data-term="lofi" aria-pressed="false">lo-fi</button>
           <button class="music-chip" type="button" data-term="ピアノ クラシック" aria-pressed="false">ピアノ</button>
         </div>
-        <p class="music-status" id="musicStatus" role="status">曲を選ぶと、この画面のまま再生できます。</p>
+        <p class="music-status" id="musicStatus" role="status">曲名をタップすると、自分のApple Musicアプリでフル再生できます。右の「試聴」ボタンでは、この画面で30秒だけ聴けます。</p>
         <div class="now-playing" id="nowPlaying" hidden>
           <div class="np-head">
             <img id="npArtwork" alt="" />
@@ -1712,7 +1728,7 @@ input,select,textarea{font-size:16px !important}
               <div class="np-title" id="npTitle"></div>
               <div class="np-artist" id="npArtist"></div>
             </div>
-            <span class="np-badge">試聴 30秒</span>
+            <span class="np-badge" id="npBadge" hidden>試聴再生中</span>
           </div>
           <div class="np-progress">
             <span class="np-time" id="npElapsed">0:00</span>
@@ -1724,16 +1740,11 @@ input,select,textarea{font-size:16px !important}
             <button class="np-play" id="npPlay" type="button" aria-label="再生">▶</button>
             <button class="np-skip" id="npNext" type="button" aria-label="次の曲">⏭</button>
           </div>
-          <p class="np-embed-label">フルで聴く（Apple Music）
-            <span>下のApple Musicプレーヤーでもこの画面のまま再生できます。フル再生にはApple Musicの契約とログインが必要な場合があり、未ログイン時は試聴になります。</span>
-          </p>
-          <iframe class="apple-embed" id="appleEmbed" title="Apple Musicプレーヤー" loading="lazy"
-            allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
-            sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>
+          <button class="np-apple" id="npApple" type="button">Apple Musicで開く（フル再生）</button>
         </div>
         <div class="track-list" id="trackList"></div>
 
-        <p class="pane-note">曲データ・試聴音源：Apple（iTunes Search API）。試聴は約30秒で、終わると次の曲へ進みます。パネルを閉じても再生は続きます。</p>
+        <p class="pane-note">曲名をタップするとApple Musicアプリが開き、自分のアカウントでフル再生できます。右の「試聴」ボタンは補助機能で、この画面で約30秒再生します。曲データ：Apple（iTunes Search API）。</p>
         <audio id="musicAudio" preload="none"></audio>
       </div>
 
@@ -1793,7 +1804,7 @@ input,select,textarea{font-size:16px !important}
         </div></div>
         <div class="help-step"><span class="help-num">6</span><div class="main">
           <div class="title">名前とボタンのカスタム</div>
-          <div class="sub">右の「設定」ボタンから、<b>呼ぶ名前</b>を変更できます（初期設定は「灑音」、声では「しゃおん」と呼びます）。画面上部の電光掲示板には<b>NHKニュースの見出し</b>が流れます（タップで一時停止・再開、右端の↻で今すぐ更新）。右の「音楽」ボタンでは、<b>Apple Musicの曲を検索してこの画面で再生</b>できます。フル再生にはApple Musicの契約とログインが必要な場合があります。下のドックはXボタンと、名前・URL・アイコン（絵文字）を自由に変えられるカスタムボタン5つです（ドック右端の「編集」からも開けます）。</div>
+          <div class="sub">右の「設定」ボタンから、<b>呼ぶ名前</b>を変更できます（初期設定は「灑音」、声では「しゃおん」と呼びます）。画面上部の電光掲示板には<b>NHKニュースの見出し</b>が流れます（タップで一時停止・再開、右端の↻で今すぐ更新）。右の「音楽」ボタンでは、<b>Apple Musicの曲を検索</b>できます。曲名をタップすると自分のApple Musicアプリでフル再生でき、右の「試聴」ボタンではこの画面で30秒聴けます。下のドックはXボタンと、名前・URL・アイコン（絵文字）を自由に変えられるカスタムボタン5つです（ドック右端の「編集」からも開けます）。</div>
         </div></div>
       </div>
 
@@ -1830,6 +1841,8 @@ input,select,textarea{font-size:16px !important}
 
         <h3 class="set-head">Google連携（予定・TODO）</h3>
         <div id="googleSettings"></div>
+        <h3 class="set-head">Apple Music</h3>
+        <p class="pane-note">音楽パネルで曲名をタップすると、自分のApple Musicアプリでフル再生できます。自分のライブラリ一覧をこの画面に表示するには、MusicKit用の開発者トークン（Apple Developer Programへの加入が必要）が必要です。現在はライブラリ取得には対応していません。</p>
         <h3 class="set-head">カスタムボタン（下のドック）</h3>
         <div id="customEditor"></div>
         <p class="pane-note">名前・URL・アイコンを変えると、下のドックのボタンにすぐ反映されます。アイコンは各ボタンの「アイコン」から絵文字を選ぶか、好きな絵文字を1つ入力できます（「頭文字」で元の表示に戻ります）。設定はこの端末のブラウザに保存されます。URLは「https://」を省略しても大丈夫です。</p>
@@ -2403,17 +2416,15 @@ input,select,textarea{font-size:16px !important}
           memoCount.textContent = memoText.value.length + "文字";
         });
 
-        /* ================= Apple Music: search & play on this screen =================
+        /* ================= Apple Music: search, open app, preview =================
            Track search uses Apple's iTunes Search API (Japanese storefront),
            read over JSONP and fetch() in parallel (see loadExternal) so it
            also works on the published page, where fetch() alone is blocked.
-           Selecting a track plays its ~30-second preview right here with
-           prev/next and seek, and loads Apple's official embed player for
-           the same track underneath, so a signed-in Apple Music subscriber
-           can play the full song without leaving this screen. If both
-           channels fail, a catalog of real tracks baked in at build time
-           (the chip searches, with their preview URLs) is shown instead,
-           so the panel always has playable songs. */
+           Tapping a track opens its Apple Music URL, so the user's own
+           Apple Music app/account handles full playback. The separate
+           preview button plays the ~30-second preview on this screen.
+           If both search channels fail, a catalog of real tracks baked in
+           at build time is shown instead. */
         var musicAudio = $("musicAudio");
         var musicStatus = $("musicStatus"), trackListEl = $("trackList");
         var musicQuery = $("musicQuery");
@@ -2430,15 +2441,50 @@ input,select,textarea{font-size:16px !important}
           return url.replace(/\/\d+x\d+bb\./, "/" + size + "x" + size + "bb.");
         }
         function setMusicStatus(text) { musicStatus.textContent = text; }
+        function appleMusicUrl(track) {
+          if (!track) return "";
+          var raw = String(track.trackViewUrl || "").trim();
+          if (raw) {
+            try {
+              var u = new URL(raw);
+              if (u.protocol === "https:" &&
+                  (u.hostname === "music.apple.com" || u.hostname === "itunes.apple.com")) {
+                return u.href;
+              }
+            } catch (e) { /* fall through to the canonical song URL */ }
+          }
+          return track.trackId
+            ? "https://music.apple.com/jp/song/" + encodeURIComponent(track.trackId)
+            : "";
+        }
+        function openAppleMusic(i) {
+          if (i < 0 || i >= musicTracks.length) return;
+          var track = musicTracks[i];
+          var url = appleMusicUrl(track);
+          if (!url) {
+            setMusicStatus("この曲のApple Musicリンクを作れなかったよ。別の曲を試してみてね。");
+            return;
+          }
+          selectTrack(i, false);
+          if (!musicAudio.paused) musicAudio.pause();
+          setMusicStatus("「" + track.trackName + "」をApple Musicアプリで開くよ。");
+          /* A same-tab universal link lets iOS hand the URL to the Music
+             app from the installed PWA instead of opening a browser tab. */
+          window.location.href = url;
+        }
 
         function renderTracks() {
           trackListEl.innerHTML = "";
           musicTracks.forEach(function (track, i) {
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "track";
-            btn.setAttribute("aria-current", i === musicIndex ? "true" : "false");
-            btn.setAttribute("aria-label", track.trackName + "（" + track.artistName + "）をこの画面で再生");
+            var row = document.createElement("div");
+            row.className = "track";
+            row.setAttribute("aria-current", i === musicIndex ? "true" : "false");
+
+            var mainBtn = document.createElement("button");
+            mainBtn.type = "button";
+            mainBtn.className = "track-main";
+            mainBtn.setAttribute("aria-label",
+              track.trackName + "（" + track.artistName + "）をApple Musicアプリでフル再生");
             var img = document.createElement("img");
             img.src = artworkUrl(track, 100);
             img.alt = "";
@@ -2452,28 +2498,41 @@ input,select,textarea{font-size:16px !important}
             var sub = document.createElement("span");
             sub.className = "sub";
             sub.textContent = track.artistName +
-              (track.trackTimeMillis ? " ・ " + fmtTime(track.trackTimeMillis / 1000) : "");
+              (track.trackTimeMillis ? " ・ " + fmtTime(track.trackTimeMillis / 1000) : "") +
+              " ・ Apple Musicで開く";
             main.appendChild(title);
             main.appendChild(sub);
-            var tplay = document.createElement("span");
-            tplay.className = "tplay";
-            tplay.textContent = (i === musicIndex && !musicAudio.paused) ? "❚❚" : "▶";
-            btn.appendChild(img);
-            btn.appendChild(main);
-            btn.appendChild(tplay);
-            btn.addEventListener("click", function () {
+            mainBtn.appendChild(img);
+            mainBtn.appendChild(main);
+            mainBtn.addEventListener("click", function () { openAppleMusic(i); });
+
+            var previewBtn = document.createElement("button");
+            previewBtn.type = "button";
+            previewBtn.className = "track-preview";
+            previewBtn.disabled = !track.previewUrl;
+            previewBtn.textContent = (i === musicIndex && !musicAudio.paused) ? "❚❚ 試聴中" : "▶ 試聴";
+            previewBtn.setAttribute("aria-label",
+              track.trackName + "をこの画面で30秒試聴");
+            previewBtn.addEventListener("click", function () {
               if (i === musicIndex) toggleMusic();
               else selectTrack(i, true);
             });
-            trackListEl.appendChild(btn);
+
+            row.appendChild(mainBtn);
+            row.appendChild(previewBtn);
+            trackListEl.appendChild(row);
           });
         }
         function refreshTrackIcons() {
-          Array.prototype.forEach.call(trackListEl.children, function (btn, i) {
-            btn.setAttribute("aria-current", i === musicIndex ? "true" : "false");
-            var icon = btn.querySelector(".tplay");
-            if (icon) icon.textContent = (i === musicIndex && !musicAudio.paused) ? "❚❚" : "▶";
+          Array.prototype.forEach.call(trackListEl.children, function (row, i) {
+            row.setAttribute("aria-current", i === musicIndex ? "true" : "false");
+            var previewBtn = row.querySelector(".track-preview");
+            if (previewBtn) {
+              previewBtn.textContent =
+                (i === musicIndex && !musicAudio.paused) ? "❚❚ 試聴中" : "▶ 試聴";
+            }
           });
+          $("npBadge").hidden = musicAudio.paused;
           var npPlay = $("npPlay");
           npPlay.textContent = musicAudio.paused ? "▶" : "❚❚";
           npPlay.setAttribute("aria-label", musicAudio.paused ? "再生" : "一時停止");
@@ -2491,12 +2550,8 @@ input,select,textarea{font-size:16px !important}
           $("npSeek").value = 0;
           $("npElapsed").textContent = "0:00";
           $("npDuration").textContent = "0:30";
-          /* official Apple Music embed for the same track (full song when
-             signed in as a subscriber, preview otherwise) */
-          $("appleEmbed").src = track.collectionId
-            ? "https://embed.music.apple.com/jp/album/" + track.collectionId + "?i=" + track.trackId
-            : "https://embed.music.apple.com/jp/song/" + track.trackId;
-          musicAudio.src = track.previewUrl;
+          if (track.previewUrl) musicAudio.src = track.previewUrl;
+          else musicAudio.removeAttribute("src");
           if ("mediaSession" in navigator && window.MediaMetadata) {
             try {
               navigator.mediaSession.metadata = new MediaMetadata({
@@ -2507,12 +2562,14 @@ input,select,textarea{font-size:16px !important}
               });
             } catch (e) { /* media session is optional */ }
           }
-          setMusicStatus("「" + track.trackName + "」をこの画面で再生中。フル再生は下のApple Musicプレーヤーからどうぞ。");
-          $("nowPlaying").scrollIntoView({ behavior: "smooth", block: "start" });
+          setMusicStatus(autoplay
+            ? "「" + track.trackName + "」を試聴再生中。フル再生は「Apple Musicで開く」からどうぞ。"
+            : "「" + track.trackName + "」を選んだよ。フル再生は「Apple Musicで開く」からどうぞ。");
+          if (autoplay) $("nowPlaying").scrollIntoView({ behavior: "smooth", block: "start" });
           if (autoplay) {
             var p = musicAudio.play();
             if (p && p.catch) p.catch(function () {
-              setMusicStatus("再生を開始できなかったよ。もう一度、曲をタップしてみてね。");
+              setMusicStatus("試聴を開始できなかったよ。もう一度「試聴」を押すか、「Apple Musicで開く」を試してみてね。");
               refreshTrackIcons();
             });
           }
@@ -2540,6 +2597,10 @@ input,select,textarea{font-size:16px !important}
           selectTrack(next, true);
         }
         $("npPlay").addEventListener("click", toggleMusic);
+        $("npApple").addEventListener("click", function () {
+          if (musicIndex >= 0) openAppleMusic(musicIndex);
+          else if (musicTracks.length) openAppleMusic(0);
+        });
         $("npPrev").addEventListener("click", function () { stepTrack(-1); });
         $("npNext").addEventListener("click", function () { stepTrack(1); });
         $("npSeek").addEventListener("input", function () {
@@ -2564,7 +2625,7 @@ input,select,textarea{font-size:16px !important}
           else refreshTrackIcons();
         });
         musicAudio.addEventListener("error", function () {
-          if (musicIndex >= 0) setMusicStatus("この曲の試聴を再生できなかったよ。下のApple Musicプレーヤーか、別の曲を試してみてね。");
+          if (musicIndex >= 0) setMusicStatus("この曲の試聴を再生できなかったよ。「Apple Musicで開く」か、別の曲を試してみてね。");
           refreshTrackIcons();
         });
         if ("mediaSession" in navigator) {
@@ -2575,14 +2636,6 @@ input,select,textarea{font-size:16px !important}
             navigator.mediaSession.setActionHandler("nexttrack", function () { stepTrack(1); });
           } catch (e) { /* optional */ }
         }
-        /* if the user starts the Apple Music embed, stop the preview so
-           the two do not play over each other */
-        window.addEventListener("blur", function () {
-          if (document.activeElement === $("appleEmbed") && !musicAudio.paused) {
-            musicAudio.pause();
-            setMusicStatus("Apple Musicプレーヤーで再生中。試聴に戻るときは、上の再生ボタンを押してね。");
-          }
-        });
         /* duck the music while the character speaks, then bring it back */
         voiceAudio.addEventListener("playing", function () {
           if (!musicAudio.paused) musicAudio.volume = 0.18;
@@ -2636,7 +2689,7 @@ input,select,textarea{font-size:16px !important}
                  the user already started from the baked-in catalog */
               if (initial && musicIndex >= 0) return;
               var results = ((data && data.results) || []).filter(function (r) {
-                return r.kind === "song" && r.previewUrl && r.trackId;
+                return r.kind === "song" && r.trackId;
               });
               if (!results.length) {
                 if (!showCatalog(term, "「" + term + "」の曲は見つからなかったから、おすすめを表示してるよ。別の言葉でも探してみてね。")) {
@@ -2647,15 +2700,15 @@ input,select,textarea{font-size:16px !important}
               musicTracks = results;
               musicIndex = -1;
               renderTracks();
-              setMusicStatus("「" + term + "」の曲が" + results.length + "件。タップするとこの画面で再生できるよ。");
+              setMusicStatus("「" + term + "」の曲が" + results.length + "件。曲名をタップするとApple Musicアプリでフル再生、右のボタンで試聴できるよ。");
             })
             .catch(function () {
               if (seq !== musicSearchSeq) return;
               if (initial && musicIndex >= 0) return;
               var exact = catalogTracks(term);
               if (exact) {
-                showCatalog(term, "「" + term + "」の曲を表示中。タップするとこの画面で再生できるよ。");
-              } else if (!showCatalog(term, "「" + term + "」は今探せなかったから、おすすめの曲を表示してるよ。タップで再生できるし、もう一度検索もできるよ。")) {
+                showCatalog(term, "「" + term + "」の曲を表示中。曲名をタップするとApple Musicアプリでフル再生、右のボタンで試聴できるよ。");
+              } else if (!showCatalog(term, "「" + term + "」は今探せなかったから、おすすめの曲を表示してるよ。曲名タップでApple Music、右のボタンで試聴できるよ。")) {
                 setMusicStatus("曲を探せなかったよ。通信環境を確認して、もう一度検索してみてね。");
               }
             });
@@ -2664,7 +2717,7 @@ input,select,textarea{font-size:16px !important}
           if (musicLoaded) return;
           musicLoaded = true;
           /* playable songs right away, live results replace them */
-          showCatalog("YOASOBI", "おすすめの曲だよ。タップするとこの画面で再生できるよ。");
+          showCatalog("YOASOBI", "おすすめの曲だよ。曲名をタップするとApple Musicアプリでフル再生、右のボタンで試聴できるよ。");
           searchMusic("YOASOBI", { initial: true });
         }
         $("musicSearchForm").addEventListener("submit", function (e) {
@@ -3316,26 +3369,95 @@ input,select,textarea{font-size:16px !important}
 "use strict";
 var $=function(id){return document.getElementById(id)};
 function clientId(){return ((window.APP_CONFIG&&window.APP_CONFIG.GOOGLE_CLIENT_ID)||(window.CONFIG&&window.CONFIG.GOOGLE_CLIENT_ID))||localStorage.getItem("gClientId")||""}
-var token=null, tokenClient=null, taskListId=null;
-function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function icalUrl(){return localStorage.getItem("gIcalUrl")||""}
+var token=null, tokenClient=null, taskListId=null, icalSeq=0;
+function esc(s){return String(s||"").replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function goSettings(){var b=document.querySelector('[data-panel="settings"]');if(b)b.click()}
+function wireSettingsButtons(root){
+ (root||document).querySelectorAll(".g-go-settings").forEach(function(b){b.onclick=goSettings});
+}
 function setupUI(){
  var box=$("googleSettings"); if(!box)return;
- var cid=clientId();
- box.innerHTML='<p class="pane-note">予定とTODOをGoogleから読み込むには、Google Cloudで作った「OAuthクライアントID」が必要です。下の欄に貼り付けて保存してください（この端末にだけ保存されます）。</p>'+
- '<input class="g-input" id="gCid" type="text" placeholder="xxxx.apps.googleusercontent.com" value="'+esc(cid)+'" autocomplete="off">'+
+ var cid=clientId(), ical=icalUrl();
+ var origin=(location.protocol==="http:"||location.protocol==="https:")?location.origin:"https://j4vpknwr65-ctrl.github.io";
+ var status;
+ if(token)status="Googleログイン済みです。予定とTODOを表示しています。";
+ else if(ical&&cid)status="iCal URLとクライアントIDが設定済みです。予定はiCal方式で表示し、TODOは「Googleにログイン」後に表示されます。";
+ else if(ical)status="iCal URLが設定済みです。予定を表示しています。TODOを使う場合は下のログイン方式も設定してください。";
+ else if(cid)status="クライアントID設定済みです。「Googleにログイン」を押してください。";
+ else status="未設定です。予定だけなら、上のiCal URL方式がいちばん簡単です。";
+ box.innerHTML=
+ '<h4 class="g-subhead">かんたん方式：予定だけ表示（iCal URL）</h4>'+
+ '<p class="pane-note">Googleカレンダーの「非公開iCal形式のURL」を貼るだけで、今日から7日分の予定を表示できます。ログインやGoogle Cloudの設定は不要です。</p>'+
+ '<ol class="g-steps">'+
+ '<li><a class="g-link" href="https://calendar.google.com/calendar/u/0/r/settings" target="_blank" rel="noopener noreferrer">Googleカレンダー設定を開く</a></li>'+
+ '<li>左側で表示したいカレンダーを選ぶ（「マイカレンダーの設定」→対象カレンダー）</li>'+
+ '<li>「カレンダーの統合」までスクロールする</li>'+
+ '<li>「iCal形式の非公開URL」をコピーして、下の欄に貼り付ける</li></ol>'+
+ '<input class="g-input" id="gIcal" type="password" inputmode="url" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics" value="'+esc(ical)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Googleカレンダーの非公開iCal URL">'+
+ '<div class="talk-actions"><button class="g-btn" id="gIcalSave" type="button">iCal URLを保存して予定を表示</button>'+
+ (ical?'<button class="pill-btn" id="gIcalDelete" type="button">iCal URLを削除</button>':'')+'</div>'+
+ '<p class="pane-note g-warn"><b>このURLは秘密です。</b>知っている人は予定を見られます。誰にも送らないでください。URLはこの端末のブラウザ（localStorage）にだけ保存されます。取得はまず直接試し、ブラウザの制限（CORS）で失敗した場合だけ中継サービス経由を試します。その場合、URLが中継サービスに送られます。</p>'+
+ '<p class="pane-note" id="gIcalStatus"></p>'+
+ '<h4 class="g-subhead">ログイン方式：予定＋TODO</h4>'+
+ '<p class="pane-note">Google TODOの表示・追加・完了には、Google Cloudで作った「OAuthクライアントID」とGoogleログインが必要です。予定は、ログイン済みの間はこちらを優先し、未ログイン時は上のiCal方式で表示します。</p>'+
+ '<div class="talk-actions">'+
+ '<a class="g-link" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">認証情報（クライアントID作成）を開く</a>'+
+ '<a class="g-link" href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" rel="noopener noreferrer">OAuth同意画面を開く</a>'+
+ '<a class="g-link" href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com" target="_blank" rel="noopener noreferrer">Calendar APIを有効化</a>'+
+ '<a class="g-link" href="https://console.cloud.google.com/apis/library/tasks.googleapis.com" target="_blank" rel="noopener noreferrer">Tasks APIを有効化</a></div>'+
+ '<input class="g-input" id="gCid" type="text" placeholder="xxxx.apps.googleusercontent.com" value="'+esc(cid)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Google OAuthクライアントID">'+
  '<div class="talk-actions"><button class="pill-btn" id="gSave" type="button">クライアントIDを保存</button>'+
  '<button class="g-btn" id="gLogin" type="button">Googleにログイン</button></div>'+
- '<p class="pane-note" id="gStatus">'+(token?"ログイン済みです。予定とTODOを表示しています。":(cid?"クライアントID設定済み。「Googleにログイン」を押してください。":"未設定です。"))+'</p>'+
- '<ol class="g-steps"><li>Safariで console.cloud.google.com を開き、Googleアカウントでログイン</li><li>新しいプロジェクトを作成</li><li>「APIとサービス」→「ライブラリ」で Google Calendar API と Google Tasks API を有効化</li><li>「APIとサービス」→「OAuth同意画面」で外部を選び、アプリ名とメールを入力して保存。テストユーザーに自分のGmailを追加</li><li>「認証情報」→「認証情報を作成」→「OAuthクライアントID」→ ウェブアプリケーション</li><li>「承認済みのJavaScript生成元」に <b>https://j4vpknwr65-ctrl.github.io</b> を追加して作成</li><li>表示されたクライアントIDをコピーして、上の欄に貼り付けて保存</li></ol>';
- $("gSave").onclick=function(){localStorage.setItem("gClientId",$("gCid").value.trim());token=null;tokenClient=null;setupUI();renderUnset();};
+ '<p class="pane-note" id="gStatus">'+esc(status)+'</p>'+
+ '<ol class="g-steps"><li>Google Cloudでプロジェクトを作成する</li>'+
+ '<li>上のリンクから Google Calendar API と Google Tasks API を有効化する</li>'+
+ '<li>「OAuth同意画面」で「外部」を選び、アプリ名とメールを入力して保存。テストユーザーに自分のGmailを追加する</li>'+
+ '<li>「認証情報」→「認証情報を作成」→「OAuthクライアントID」→「ウェブアプリケーション」</li>'+
+ '<li>「承認済みのJavaScript生成元」に <b>'+esc(origin)+'</b> を追加して作成する（パスは付けない）</li>'+
+ '<li>表示されたクライアントIDをコピーして、上の欄に貼り付けて保存する</li></ol>';
+ $("gIcalSave").onclick=saveIcal;
+ if($("gIcalDelete"))$("gIcalDelete").onclick=function(){
+  localStorage.removeItem("gIcalUrl"); icalSeq++; setupUI();
+  if(token)loadCalendar(); else renderScheduleUnset();
+ };
+ $("gSave").onclick=function(){
+  localStorage.setItem("gClientId",$("gCid").value.trim());
+  token=null; tokenClient=null; setupUI();
+  if(icalUrl())loadIcalCalendar(); else renderScheduleUnset();
+  renderTasksUnset();
+ };
  $("gLogin").onclick=login;
 }
-function renderUnset(){
- if(token)return;
- var msg='<p class="pane-note">Google連携が未設定です。設定画面でクライアントIDを貼り付け、「Googleにログイン」を押してください。</p><div class="talk-actions"><button class="g-btn" id="gGoSettings" type="button">設定を開く</button></div>';
- $("gcalBox").innerHTML=msg; $("gtasksBox").innerHTML=msg;
- document.querySelectorAll("#gGoSettings").forEach(function(b){b.onclick=function(){document.querySelector('[data-panel="settings"]').click()}});
+function normalizeIcalUrl(value){
+ var v=String(value||"").trim();
+ if(/^webcal:\/\//i.test(v))v="https://"+v.slice(9);
+ var u;
+ try{u=new URL(v)}catch(e){return ""}
+ if(u.protocol!=="https:")return "";
+ return u.href;
 }
+function saveIcal(){
+ var v=normalizeIcalUrl($("gIcal").value);
+ if(!v){alert("iCal URLの形式を確認してください。https:// で始まるURLを貼り付けてください。");return}
+ if(v.indexOf("calendar.google.com")<0&&v.indexOf(".ics")<0){
+  if(!confirm("GoogleカレンダーのiCal URLらしくありません。このまま保存しますか？"))return;
+ }
+ localStorage.setItem("gIcalUrl",v);
+ setupUI();
+ loadIcalCalendar();
+}
+function renderScheduleUnset(){
+ if(token||icalUrl())return;
+ $("gcalBox").innerHTML='<p class="pane-note">予定が未設定です。設定画面でGoogleカレンダーの非公開iCal URLを貼るか、Googleにログインしてください。</p><div class="talk-actions"><button class="g-btn g-go-settings" type="button">設定を開く</button></div>';
+ wireSettingsButtons($("gcalBox"));
+}
+function renderTasksUnset(){
+ if(token)return;
+ $("gtasksBox").innerHTML='<p class="pane-note">TODOはGoogleログイン方式で表示されます。設定画面でクライアントIDを貼り付け、「Googleにログイン」を押してください。</p><div class="talk-actions"><button class="g-btn g-go-settings" type="button">設定を開く</button></div>';
+ wireSettingsButtons($("gtasksBox"));
+}
+function renderUnset(){renderScheduleUnset();renderTasksUnset()}
 function login(){
  var cid=clientId();
  if(!cid){alert("先にクライアントIDを貼り付けて保存してください");return}
@@ -3350,25 +3472,69 @@ function login(){
 }
 function api(url,opt){
  opt=opt||{}; opt.headers=Object.assign({Authorization:"Bearer "+token,"Content-Type":"application/json"},opt.headers||{});
- return fetch(url,opt).then(function(r){if(r.status===401){token=null;setupUI();renderUnset();throw new Error("auth")} if(!r.ok)throw new Error(r.status); return r.status===204?{}:r.json()});
+ return fetch(url,opt).then(function(r){
+  if(r.status===401){
+   token=null; setupUI();
+   if(icalUrl())loadIcalCalendar(); else renderScheduleUnset();
+   renderTasksUnset();
+   throw new Error("auth");
+  }
+  if(!r.ok)throw new Error(r.status);
+  return r.status===204?{}:r.json();
+ });
 }
 function fmtDay(d){return (d.getMonth()+1)+"月"+d.getDate()+"日（"+"日月火水木金土"[d.getDay()]+"）"}
-function loadCalendar(){
- var now=new Date(), end=new Date(now.getTime()+7*864e5);
- var url="https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=50&timeMin="+encodeURIComponent(now.toISOString())+"&timeMax="+encodeURIComponent(end.toISOString());
- return api(url).then(function(d){
-  var items=d.items||[];
-  if(!items.length){$("gcalBox").innerHTML='<p class="pane-note">今日から7日以内に予定はありません。</p>';return}
+function fmtTime(d){return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function renderEvents(events,source){
+ events=(events||[]).slice().sort(function(a,b){
+  return a.start-b.start||String(a.title||"").localeCompare(String(b.title||""),"ja");
+ });
+ if(!events.length){
+  $("gcalBox").innerHTML='<p class="pane-note">今日から7日以内に予定はありません。</p>'+
+   (source==="ical"?'<p class="pane-note">iCal URL方式で表示中です。</p><div class="talk-actions"><button class="pill-btn" id="gIcalReload" type="button">予定を更新</button></div>':'');
+ }else{
   var html="",lastDay="";
-  items.forEach(function(ev){
-   var s=ev.start.dateTime?new Date(ev.start.dateTime):new Date(ev.start.date+"T00:00:00");
-   var day=fmtDay(s);
+  events.forEach(function(ev){
+   var day=fmtDay(ev.start);
    if(day!==lastDay){html+='<h3 class="set-head">'+day+'</h3>';lastDay=day}
-   var time=ev.start.dateTime?("0"+s.getHours()).slice(-2)+":"+("0"+s.getMinutes()).slice(-2):"終日";
-   html+='<div class="g-row"><span class="time">'+time+'</span><div class="main"><div class="title">'+esc(ev.summary||"(無題)")+'</div>'+(ev.location?'<div class="sub">'+esc(ev.location)+'</div>':'')+'</div></div>';
+   var time;
+   if(ev.allDay)time="終日";
+   else if(ev.end&&ev.end>ev.start&&fmtDay(ev.end)===day)time=fmtTime(ev.start)+"–"+fmtTime(ev.end);
+   else if(ev.end&&ev.end>ev.start)time=fmtTime(ev.start)+"〜"+fmtDay(ev.end);
+   else time=fmtTime(ev.start);
+   html+='<div class="g-row"><span class="time">'+esc(time)+'</span><div class="main"><div class="title">'+esc(ev.title||"(無題)")+'</div>'+
+    (ev.location?'<div class="sub">'+esc(ev.location)+'</div>':'')+'</div></div>';
   });
+  html+='<p class="pane-note">'+(source==="ical"?"iCal URL方式で表示中です。":"Googleログイン方式で表示中です。")+'</p>';
+  if(source==="ical")html+='<div class="talk-actions"><button class="pill-btn" id="gIcalReload" type="button">予定を更新</button></div>';
   $("gcalBox").innerHTML=html;
- }).catch(function(e){if(e.message!=="auth")$("gcalBox").innerHTML='<p class="pane-note">予定を取得できませんでした。ログインし直してみてください。</p>'});
+ }
+ var reload=$("gIcalReload");
+ if(reload)reload.onclick=function(){loadIcalCalendar()};
+}
+function loadCalendar(){
+ var now=new Date();
+ var start=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ var end=new Date(start.getTime()+7*864e5);
+ var url="https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin="+encodeURIComponent(start.toISOString())+"&timeMax="+encodeURIComponent(end.toISOString());
+ return api(url).then(function(d){
+  var events=(d.items||[]).filter(function(ev){return ev.status!=="cancelled"}).map(function(ev){
+   var allDay=!!(ev.start&&ev.start.date&&!ev.start.dateTime);
+   return {
+    title:ev.summary||"(無題)",
+    location:ev.location||"",
+    allDay:allDay,
+    start:allDay?new Date(ev.start.date+"T00:00:00"):new Date(ev.start.dateTime),
+    end:ev.end?(ev.end.date?new Date(ev.end.date+"T00:00:00"):new Date(ev.end.dateTime)):null
+   };
+  });
+  renderEvents(events,"oauth");
+ }).catch(function(e){
+  if(e.message==="auth")return;
+  if(icalUrl()){loadIcalCalendar();return}
+  $("gcalBox").innerHTML='<p class="pane-note">予定を取得できませんでした。ログインし直すか、設定画面でiCal URL方式を設定してみてください。</p><div class="talk-actions"><button class="g-btn g-go-settings" type="button">設定を開く</button></div>';
+  wireSettingsButtons($("gcalBox"));
+ });
 }
 function loadTasks(){
  return api("https://tasks.googleapis.com/tasks/v1/users/@me/lists").then(function(d){
@@ -3396,7 +3562,315 @@ function completeTask(id){
  api("https://tasks.googleapis.com/tasks/v1/lists/"+taskListId+"/tasks/"+id,{method:"PATCH",body:JSON.stringify({status:"completed"})}).then(loadTasks);
 }
 function loadAll(){loadCalendar();loadTasks()}
-setupUI(); renderUnset();
+
+/* ---------- iCal (ICS) ---------- */
+function fetchTextTimeout(url,ms){
+ var ctrl=("AbortController" in window)?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort()},ms||12000):null;
+ var opt={cache:"no-store"};
+ if(ctrl)opt.signal=ctrl.signal;
+ return fetch(url,opt).then(function(r){
+  if(timer)clearTimeout(timer);
+  if(!r.ok)throw new Error("http "+r.status);
+  return r.text();
+ },function(e){if(timer)clearTimeout(timer);throw e});
+}
+function fetchIcalText(url){
+ var attempts=[
+  url,
+  "https://api.allorigins.win/raw?url="+encodeURIComponent(url),
+  "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(url),
+  "https://corsproxy.io/?url="+encodeURIComponent(url)
+ ];
+ var i=0;
+ function next(){
+  if(i>=attempts.length)return Promise.reject(new Error("ical fetch failed"));
+  var target=attempts[i++];
+  return fetchTextTimeout(target,12000).then(function(text){
+   if(!/BEGIN:VCALENDAR/i.test(text))throw new Error("not ics");
+   return text;
+  }).catch(next);
+ }
+ return next();
+}
+function loadIcalCalendar(){
+ var url=icalUrl();
+ if(!url)return Promise.resolve(false);
+ var seq=++icalSeq;
+ $("gcalBox").innerHTML='<p class="pane-note">iCal URLから予定を取得しています…</p>';
+ return fetchIcalText(url).then(function(text){
+  if(seq!==icalSeq)return false;
+  var now=new Date();
+  var start=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var end=new Date(start.getTime()+7*864e5);
+  var events=parseIcsEvents(text,start,end);
+  renderEvents(events,"ical");
+  var st=$("gIcalStatus");
+  if(st)st.textContent="iCal URLから予定を取得できました。";
+  return true;
+ }).catch(function(){
+  if(seq!==icalSeq)return false;
+  $("gcalBox").innerHTML='<p class="pane-note">iCal URLから予定を取得できませんでした。直接取得と中継サービス経由のどちらも失敗しました。URLが「iCal形式の非公開URL」で合っているか、Googleカレンダー側でURLがリセットされていないか確認してください。直らない場合は、設定画面のログイン方式を使ってください。</p>'+
+   '<div class="talk-actions"><button class="pill-btn" id="gIcalRetry" type="button">もう一度取得</button><button class="g-btn g-go-settings" type="button">設定を開く</button></div>';
+  var retry=$("gIcalRetry"); if(retry)retry.onclick=function(){loadIcalCalendar()};
+  wireSettingsButtons($("gcalBox"));
+  var st=$("gIcalStatus");
+  if(st)st.textContent="iCal URLから取得できませんでした。URLを確認してください。";
+  return false;
+ });
+}
+function unescapeIcsText(v){
+ return String(v||"")
+  .replace(/\\n/gi,"\n")
+  .replace(/\\,/g,",")
+  .replace(/\\;/g,";")
+  .replace(/\\\\/g,"\\")
+  .trim();
+}
+function tzOffsetMs(date,tz){
+ try{
+  var parts=new Intl.DateTimeFormat("en-US",{
+   timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",
+   hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
+  }).formatToParts(date);
+  var o={};
+  parts.forEach(function(p){o[p.type]=p.value});
+  var asUtc=Date.UTC(+o.year,+o.month-1,+o.day,+o.hour,+o.minute,+o.second);
+  return asUtc-Math.floor(date.getTime()/1000)*1000;
+ }catch(e){return null}
+}
+function wallToDate(wall,mode,tz){
+ if(mode==="date")return new Date(wall.y,wall.m-1,wall.d);
+ if(mode==="utc")return new Date(Date.UTC(wall.y,wall.m-1,wall.d,wall.H,wall.M,wall.S));
+ if(mode==="tz"&&tz){
+  var guess=Date.UTC(wall.y,wall.m-1,wall.d,wall.H,wall.M,wall.S);
+  var off=tzOffsetMs(new Date(guess),tz);
+  if(off!==null){
+   var instant=guess-off;
+   var off2=tzOffsetMs(new Date(instant),tz);
+   if(off2!==null&&off2!==off)instant=guess-off2;
+   return new Date(instant);
+  }
+ }
+ return new Date(wall.y,wall.m-1,wall.d,wall.H,wall.M,wall.S);
+}
+function parseIcsDate(value,params){
+ var v=String(value||"").trim();
+ var m=v.match(/^(\d{4})(\d{2})(\d{2})$/);
+ if(m){
+  var wall={y:+m[1],m:+m[2],d:+m[3],H:0,M:0,S:0};
+  return {wall:wall,mode:"date",tz:"",allDay:true,date:wallToDate(wall,"date","")};
+ }
+ m=v.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?(Z)?$/i);
+ if(!m)return null;
+ var wall2={y:+m[1],m:+m[2],d:+m[3],H:+m[4],M:+m[5],S:+(m[6]||0)};
+ var tz=(params&&params.TZID)?String(params.TZID).replace(/^"|"$/g,""):"";
+ var mode=m[7]?"utc":(tz?"tz":"floating");
+ return {wall:wall2,mode:mode,tz:tz,allDay:false,date:wallToDate(wall2,mode,tz)};
+}
+function shiftWall(wall,days){
+ var d=new Date(Date.UTC(wall.y,wall.m-1,wall.d+days));
+ return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),H:wall.H,M:wall.M,S:wall.S};
+}
+function wallWithDate(wall,y,m,d){return {y:y,m:m,d:d,H:wall.H,M:wall.M,S:wall.S}}
+function daysInMonth(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate()}
+function weekdayOf(y,m,d){return new Date(Date.UTC(y,m-1,d)).getUTCDay()}
+function infoKey(info){
+ if(!info)return "";
+ if(info.allDay)return info.wall.y+"-"+info.wall.m+"-"+info.wall.d;
+ return String(info.date.getTime());
+}
+function parseDuration(v){
+ var m=String(v||"").trim().match(/^([+-])?P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/i);
+ if(!m)return null;
+ var ms=(((+(m[2]||0)*7+ +(m[3]||0))*24+ +(m[4]||0))*60+ +(m[5]||0))*60000+ +(m[6]||0)*1000;
+ return m[1]==="-"?-ms:ms;
+}
+function parseIcsEvents(text,rangeStart,rangeEnd){
+ var lines=String(text||"").replace(/\r\n/g,"\n").replace(/\r/g,"\n").split("\n");
+ var unfolded=[];
+ lines.forEach(function(line){
+  if(/^[ \t]/.test(line)&&unfolded.length)unfolded[unfolded.length-1]+=line.slice(1);
+  else unfolded.push(line);
+ });
+ var rawEvents=[],cur=null;
+ unfolded.forEach(function(line){
+  if(/^BEGIN:VEVENT$/i.test(line)){cur=[];return}
+  if(/^END:VEVENT$/i.test(line)){if(cur)rawEvents.push(cur);cur=null;return}
+  if(!cur)return;
+  var m=line.match(/^([^;:]+)((?:;[^:]*)*):(.*)$/);
+  if(!m)return;
+  var params={};
+  m[2].split(";").forEach(function(part){
+   var eq=part.indexOf("=");
+   if(eq>0)params[part.slice(0,eq).toUpperCase()]=part.slice(eq+1);
+  });
+  cur.push({name:m[1].toUpperCase(),params:params,value:m[3]});
+ });
+ var events=rawEvents.map(function(props){
+  var ev={uid:"",title:"(無題)",location:"",status:"",rrule:"",exdates:{},recurrenceId:null,startInfo:null,endInfo:null,durationMs:0};
+  props.forEach(function(p){
+   if(p.name==="UID")ev.uid=p.value.trim();
+   else if(p.name==="SUMMARY")ev.title=unescapeIcsText(p.value)||"(無題)";
+   else if(p.name==="LOCATION")ev.location=unescapeIcsText(p.value);
+   else if(p.name==="STATUS")ev.status=p.value.trim().toUpperCase();
+   else if(p.name==="DTSTART")ev.startInfo=parseIcsDate(p.value,p.params);
+   else if(p.name==="DTEND")ev.endInfo=parseIcsDate(p.value,p.params);
+   else if(p.name==="DURATION")ev.durationMs=parseDuration(p.value);
+   else if(p.name==="RRULE")ev.rrule=p.value.trim();
+   else if(p.name==="RECURRENCE-ID")ev.recurrenceId=parseIcsDate(p.value,p.params);
+   else if(p.name==="EXDATE"){
+    p.value.split(",").forEach(function(v){
+     var info=parseIcsDate(v,p.params);
+     if(info)ev.exdates[infoKey(info)]=true;
+    });
+   }
+  });
+  if(!ev.startInfo)return null;
+  if(ev.endInfo)ev.durationMs=ev.endInfo.date-ev.startInfo.date;
+  else if(ev.durationMs===null||ev.durationMs===undefined)ev.durationMs=0;
+  if(!ev.endInfo&&!ev.durationMs&&ev.startInfo.allDay)ev.durationMs=864e5;
+  if(ev.durationMs<0)ev.durationMs=0;
+  return ev;
+ }).filter(Boolean);
+
+ var overrides={};
+ events.forEach(function(ev){
+  if(ev.recurrenceId)overrides[ev.uid+"|"+infoKey(ev.recurrenceId)]=ev;
+ });
+ var out=[];
+ function addOccurrence(ev,startDate){
+  var endDate=new Date(startDate.getTime()+ev.durationMs);
+  var overlaps=ev.durationMs>0
+   ? (startDate<rangeEnd&&endDate>rangeStart)
+   : (startDate>=rangeStart&&startDate<rangeEnd);
+  if(!overlaps)return;
+  out.push({title:ev.title,location:ev.location,allDay:ev.startInfo.allDay,start:startDate,end:endDate});
+ }
+ events.forEach(function(ev){
+  if(ev.status==="CANCELLED")return;
+  if(ev.recurrenceId){addOccurrence(ev,ev.startInfo.date);return}
+  if(!ev.rrule){addOccurrence(ev,ev.startInfo.date);return}
+  expandRecurring(ev,rangeStart,rangeEnd,overrides,addOccurrence);
+ });
+ return out;
+}
+function expandRecurring(ev,rangeStart,rangeEnd,overrides,addOccurrence){
+ var rule={};
+ ev.rrule.split(";").forEach(function(part){
+  var eq=part.indexOf("=");
+  if(eq>0)rule[part.slice(0,eq).toUpperCase()]=part.slice(eq+1).toUpperCase();
+ });
+ var freq=rule.FREQ||"";
+ var interval=Math.max(1,parseInt(rule.INTERVAL||"1",10)||1);
+ var count=rule.COUNT?parseInt(rule.COUNT,10):Infinity;
+ var until=rule.UNTIL?parseIcsDate(rule.UNTIL,{}):null;
+ var dayNames={SU:0,MO:1,TU:2,WE:3,TH:4,FR:5,SA:6};
+ function parseByDay(v){
+  if(!v)return null;
+  return v.split(",").map(function(tok){
+   var m=tok.match(/^([+-]?\d+)?(SU|MO|TU|WE|TH|FR|SA)$/);
+   return m?{ord:m[1]?parseInt(m[1],10):null,day:dayNames[m[2]]}:null;
+  }).filter(Boolean);
+ }
+ var byDay=parseByDay(rule.BYDAY);
+ var byMonthDay=rule.BYMONTHDAY?rule.BYMONTHDAY.split(",").map(function(v){return parseInt(v,10)}).filter(function(v){return v!==0&&!isNaN(v)}):null;
+ var byMonth=rule.BYMONTH?rule.BYMONTH.split(",").map(function(v){return parseInt(v,10)}).filter(function(v){return v>=1&&v<=12}):null;
+ var startWall=ev.startInfo.wall;
+ var generated=0, stopped=false;
+
+ function monthCandidates(y,m){
+  var dim=daysInMonth(y,m),days={};
+  if(byMonthDay){
+   byMonthDay.forEach(function(v){
+    var d=v>0?v:dim+v+1;
+    if(d>=1&&d<=dim)days[d]=true;
+   });
+  }
+  if(byDay){
+   byDay.forEach(function(b){
+    var matches=[];
+    for(var d=1;d<=dim;d++)if(weekdayOf(y,m,d)===b.day)matches.push(d);
+    if(b.ord===null)matches.forEach(function(d){days[d]=true});
+    else{
+     var d2=b.ord>0?matches[b.ord-1]:matches[matches.length+b.ord];
+     if(d2)days[d2]=true;
+    }
+   });
+  }
+  if(!byMonthDay&&!byDay&&startWall.d<=dim)days[startWall.d]=true;
+  return Object.keys(days).map(Number).sort(function(a,b){return a-b})
+   .map(function(d){return wallWithDate(startWall,y,m,d)});
+ }
+ function consider(wall){
+  if(stopped)return;
+  var date=wallToDate(wall,ev.startInfo.mode,ev.startInfo.tz);
+  if(date<ev.startInfo.date)return;
+  if(until){
+   if(until.allDay){
+    var candKey=wall.y*10000+wall.m*100+wall.d;
+    var untilKey=until.wall.y*10000+until.wall.m*100+until.wall.d;
+    if(candKey>untilKey){stopped=true;return}
+   }else if(date>until.date){stopped=true;return}
+  }
+  if(generated>=count){stopped=true;return}
+  generated++;
+  if(date>=rangeEnd){stopped=true;return}
+  var key=ev.startInfo.allDay?(wall.y+"-"+wall.m+"-"+wall.d):String(date.getTime());
+  if(ev.exdates[key])return;
+  if(overrides[ev.uid+"|"+key])return;
+  addOccurrence(ev,date);
+ }
+ var i,candidates;
+ if(freq==="DAILY"){
+  for(i=0;i<5000&&!stopped;i++){
+   var wall=shiftWall(startWall,i*interval);
+   if(byMonth&&byMonth.indexOf(wall.m)<0){
+    if(wallToDate(wall,ev.startInfo.mode,ev.startInfo.tz)>=rangeEnd)break;
+    continue;
+   }
+   if(byDay&&!byDay.some(function(b){return b.day===weekdayOf(wall.y,wall.m,wall.d)}))continue;
+   if(byMonthDay&&byMonthDay.indexOf(wall.d)<0&&byMonthDay.indexOf(wall.d-daysInMonth(wall.y,wall.m)-1)<0)continue;
+   consider(wall);
+  }
+ }else if(freq==="WEEKLY"){
+  var wkst=dayNames[rule.WKST]!==undefined?dayNames[rule.WKST]:1;
+  var startDow=weekdayOf(startWall.y,startWall.m,startWall.d);
+  var weekStart=shiftWall(startWall,-((startDow-wkst+7)%7));
+  var days=byDay?byDay.map(function(b){return b.day}):[startDow];
+  days=Array.from(new Set(days)).sort(function(a,b){return ((a-wkst+7)%7)-((b-wkst+7)%7)});
+  for(i=0;i<1000&&!stopped;i++){
+   var base=shiftWall(weekStart,i*interval*7);
+   for(var j=0;j<days.length&&!stopped;j++){
+    consider(shiftWall(base,(days[j]-wkst+7)%7));
+   }
+  }
+ }else if(freq==="MONTHLY"){
+  for(i=0;i<1000&&!stopped;i++){
+   var total=(startWall.y*12+(startWall.m-1))+i*interval;
+   var y=Math.floor(total/12),m=(total%12)+1;
+   if(byMonth&&byMonth.indexOf(m)<0)continue;
+   candidates=monthCandidates(y,m);
+   for(var k=0;k<candidates.length&&!stopped;k++)consider(candidates[k]);
+   if(!candidates.length&&wallToDate(wallWithDate(startWall,y,m,1),ev.startInfo.mode,ev.startInfo.tz)>=rangeEnd)break;
+  }
+ }else if(freq==="YEARLY"){
+  for(i=0;i<200&&!stopped;i++){
+   var yy=startWall.y+i*interval;
+   var months=(byMonth||[startWall.m]).slice().sort(function(a,b){return a-b});
+   for(var q=0;q<months.length&&!stopped;q++){
+    candidates=monthCandidates(yy,months[q]);
+    for(var r=0;r<candidates.length&&!stopped;r++)consider(candidates[r]);
+   }
+  }
+ }else{
+  addOccurrence(ev,ev.startInfo.date);
+ }
+}
+
+setupUI();
+if(icalUrl())loadIcalCalendar(); else renderScheduleUnset();
+renderTasksUnset();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
 })();
 </script>
